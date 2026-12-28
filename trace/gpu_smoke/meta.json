@@ -1,0 +1,9 @@
+{
+ "type": "gpu_smoke",
+ "sha": "c73b2b98c13e30af595dbbf319c34c2c4aa1f739",
+ "code": "original (only SELECTION.md added)",
+ "start_utc": "2026-12-28T05:16:57Z",
+ "end_utc": "2026-12-28T05:17:52Z",
+ "exit_code": 0,
+ "wall_time_s": 55
+}

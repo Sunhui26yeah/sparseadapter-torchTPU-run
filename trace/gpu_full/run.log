@@ -1,0 +1,503 @@
+12/28/2026 05:19:59 - WARNING - __main__ -   Process rank: -1, device: cuda:0, n_gpu: 1distributed training: False, 16-bits training: False
+12/28/2026 05:19:59 - INFO - __main__ -   Training/evaluation parameters TrainingArguments(
+_n_gpu=1,
+adafactor=False,
+adam_beta1=0.9,
+adam_beta2=0.999,
+adam_epsilon=1e-08,
+dataloader_drop_last=False,
+dataloader_num_workers=0,
+dataloader_pin_memory=True,
+ddp_find_unused_parameters=None,
+debug=[],
+deepspeed=None,
+device_ids=0,
+disable_tqdm=False,
+do_eval=True,
+do_predict=False,
+do_train=True,
+eval_accumulation_steps=None,
+eval_steps=10,
+evaluation_strategy=IntervalStrategy.NO,
+fp16=False,
+fp16_backend=auto,
+fp16_full_eval=False,
+fp16_opt_level=O1,
+gradient_accumulation_steps=1,
+greater_is_better=True,
+group_by_length=False,
+ignore_data_skip=False,
+label_names=None,
+label_smoothing_factor=0.0,
+learning_rate=0.0001,
+length=10,
+length_column_name=length,
+load_best_model_at_end=False,
+local_rank=-1,
+log_level=-1,
+log_level_replica=-1,
+log_on_each_node=True,
+logging_dir=/home/huisun/sparseadapter/runs/gpu_full/ckpt/runs/Dec28_05-19-59_issta-g2,
+logging_first_step=False,
+logging_steps=10,
+logging_strategy=IntervalStrategy.STEPS,
+lr_scheduler_type=SchedulerType.LINEAR,
+max_grad_norm=1.0,
+max_steps=-1,
+metric_for_best_model=accuracy,
+mp_parameters=,
+no_cuda=False,
+num_train_epochs=10.0,
+output_dir=/home/huisun/sparseadapter/runs/gpu_full/ckpt,
+overwrite_output_dir=True,
+past_index=-1,
+per_device_eval_batch_size=48,
+per_device_train_batch_size=48,
+prediction_loss_only=False,
+push_to_hub=False,
+push_to_hub_model_id=ckpt,
+push_to_hub_organization=None,
+push_to_hub_token=None,
+remove_unused_columns=True,
+report_to=[],
+resume_from_checkpoint=None,
+run_name=/home/huisun/sparseadapter/runs/gpu_full/ckpt,
+save_steps=500,
+save_strategy=IntervalStrategy.STEPS,
+save_total_limit=None,
+seed=42,
+sharded_ddp=[],
+skip_memory_metrics=True,
+tpu_metrics_debug=False,
+tpu_num_cores=None,
+use_legacy_prediction_loop=False,
+warmup_ratio=0.0,
+warmup_steps=0,
+weight_decay=0.1,
+)
+12/28/2026 05:19:59 - INFO - __main__ -   Tuning Strategy TrainingArguments(
+_n_gpu=1,
+adafactor=False,
+adam_beta1=0.9,
+adam_beta2=0.999,
+adam_epsilon=1e-08,
+dataloader_drop_last=False,
+dataloader_num_workers=0,
+dataloader_pin_memory=True,
+ddp_find_unused_parameters=None,
+debug=[],
+deepspeed=None,
+device_ids=0,
+disable_tqdm=False,
+do_eval=True,
+do_predict=False,
+do_train=True,
+eval_accumulation_steps=None,
+eval_steps=10,
+evaluation_strategy=IntervalStrategy.NO,
+fp16=False,
+fp16_backend=auto,
+fp16_full_eval=False,
+fp16_opt_level=O1,
+gradient_accumulation_steps=1,
+greater_is_better=True,
+group_by_length=False,
+ignore_data_skip=False,
+label_names=None,
+label_smoothing_factor=0.0,
+learning_rate=0.0001,
+length=10,
+length_column_name=length,
+load_best_model_at_end=False,
+local_rank=-1,
+log_level=-1,
+log_level_replica=-1,
+log_on_each_node=True,
+logging_dir=/home/huisun/sparseadapter/runs/gpu_full/ckpt/runs/Dec28_05-19-59_issta-g2,
+logging_first_step=False,
+logging_steps=10,
+logging_strategy=IntervalStrategy.STEPS,
+lr_scheduler_type=SchedulerType.LINEAR,
+max_grad_norm=1.0,
+max_steps=-1,
+metric_for_best_model=accuracy,
+mp_parameters=,
+no_cuda=False,
+num_train_epochs=10.0,
+output_dir=/home/huisun/sparseadapter/runs/gpu_full/ckpt,
+overwrite_output_dir=True,
+past_index=-1,
+per_device_eval_batch_size=48,
+per_device_train_batch_size=48,
+prediction_loss_only=False,
+push_to_hub=False,
+push_to_hub_model_id=ckpt,
+push_to_hub_organization=None,
+push_to_hub_token=None,
+remove_unused_columns=True,
+report_to=[],
+resume_from_checkpoint=None,
+run_name=/home/huisun/sparseadapter/runs/gpu_full/ckpt,
+save_steps=500,
+save_strategy=IntervalStrategy.STEPS,
+save_total_limit=None,
+seed=42,
+sharded_ddp=[],
+skip_memory_metrics=True,
+tpu_metrics_debug=False,
+tpu_num_cores=None,
+use_legacy_prediction_loop=False,
+warmup_ratio=0.0,
+warmup_steps=0,
+weight_decay=0.1,
+)
+12/28/2026 05:19:59 - INFO - __main__ -   Pruning Options PruneArguments(prune_iterations=1, sparsity=0.25, begin=0.0, pruner='snip', compression=0.0, prune_epochs=1, compression_schedule='exponential', mask_scope='global', prune_dataset_ratio=10, prune_batch_size=256, prune_bias=False, prune_batchnorm=False, prune_residual=False, prune_train_mode=False, reinitialize=False, shuffle=False, invert=False, structured=False)
+[INFO|configuration_utils.py:530] 2026-12-28 05:20:08,209 >> loading configuration file https://huggingface.co/roberta-base/resolve/main/config.json from cache at /home/huisun/.cache/huggingface/transformers/733bade19e5f0ce98e6531021dd5180994bb2f7b8bd7e80c7968805834ba351e.35205c6cfc956461d8515139f0f8dd5d207a2f336c0c3a83b4bc8dca3518e37b
+[INFO|configuration_utils.py:566] 2026-12-28 05:20:08,210 >> Model config RobertaConfig {
+  "architectures": [
+    "RobertaForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "eos_token_id": 2,
+  "finetuning_task": "mrpc",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.9.0.dev0",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 50265
+}
+
+[INFO|configuration_utils.py:530] 2026-12-28 05:20:08,265 >> loading configuration file https://huggingface.co/roberta-base/resolve/main/config.json from cache at /home/huisun/.cache/huggingface/transformers/733bade19e5f0ce98e6531021dd5180994bb2f7b8bd7e80c7968805834ba351e.35205c6cfc956461d8515139f0f8dd5d207a2f336c0c3a83b4bc8dca3518e37b
+[INFO|configuration_utils.py:566] 2026-12-28 05:20:08,265 >> Model config RobertaConfig {
+  "architectures": [
+    "RobertaForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "eos_token_id": 2,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.9.0.dev0",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 50265
+}
+
+[INFO|tokenization_utils_base.py:1717] 2026-12-28 05:20:08,420 >> loading file https://huggingface.co/roberta-base/resolve/main/vocab.json from cache at /home/huisun/.cache/huggingface/transformers/d3ccdbfeb9aaa747ef20432d4976c32ee3fa69663b379deb253ccfce2bb1fdc5.d67d6b367eb24ab43b08ad55e014cf254076934f71d832bbab9ad35644a375ab
+[INFO|tokenization_utils_base.py:1717] 2026-12-28 05:20:08,420 >> loading file https://huggingface.co/roberta-base/resolve/main/merges.txt from cache at /home/huisun/.cache/huggingface/transformers/cafdecc90fcab17011e12ac813dd574b4b3fea39da6dd817813efa010262ff3f.5d12962c5ee615a4c803841266e9c3be9a691a924f72d395d3a6c6c81157788b
+[INFO|tokenization_utils_base.py:1717] 2026-12-28 05:20:08,420 >> loading file https://huggingface.co/roberta-base/resolve/main/tokenizer.json from cache at /home/huisun/.cache/huggingface/transformers/d53fc0fa09b8342651efd4073d75e19617b3e51287c2a535becda5808a8db287.fc9576039592f026ad76a1c231b89aee8668488c671dfbe6616bab2ed298d730
+[INFO|tokenization_utils_base.py:1717] 2026-12-28 05:20:08,420 >> loading file https://huggingface.co/roberta-base/resolve/main/added_tokens.json from cache at None
+[INFO|tokenization_utils_base.py:1717] 2026-12-28 05:20:08,420 >> loading file https://huggingface.co/roberta-base/resolve/main/special_tokens_map.json from cache at None
+[INFO|tokenization_utils_base.py:1717] 2026-12-28 05:20:08,420 >> loading file https://huggingface.co/roberta-base/resolve/main/tokenizer_config.json from cache at /home/huisun/.cache/huggingface/transformers/dfe8f1ad04cb25b61a647e3d13620f9bf0a0f51d277897b232a5735297134132.024cc07195c0ba0b51d4f80061c6115996ff26233f3d04788855b23cdf13fbd5
+[INFO|modeling_utils.py:1161] 2026-12-28 05:20:08,532 >> loading weights file https://huggingface.co/roberta-base/resolve/main/pytorch_model.bin from cache at /home/huisun/.cache/huggingface/transformers/51ba668f7ff34e7cdfa9561e8361747738113878850a7d717dbc69de8683aaad.c7efaa30a0d80b2958b876969faa180e485944a849deee4ad482332de65365a7
+============================ init weights is called! ====================================
+============================ init weights is called! ====================================
+[WARNING|modeling_utils.py:1337] 2026-12-28 05:20:10,155 >> Some weights of the model checkpoint at roberta-base were not used when initializing RobertaForSequenceClassification: ['lm_head.layer_norm.weight', 'lm_head.dense.weight', 'roberta.pooler.dense.weight', 'lm_head.layer_norm.bias', 'lm_head.dense.bias', 'lm_head.bias', 'lm_head.decoder.weight', 'roberta.pooler.dense.bias']
+- This IS expected if you are initializing RobertaForSequenceClassification from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing RobertaForSequenceClassification from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+[WARNING|modeling_utils.py:1348] 2026-12-28 05:20:10,155 >> Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+tune roberta.encoder.layer.0.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.0.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.0.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.0.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.0.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.0.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.0.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.0.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.0.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.0.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.0.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.0.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.1.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.1.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.1.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.1.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.1.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.1.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.1.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.1.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.1.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.1.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.1.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.1.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.2.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.2.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.2.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.2.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.2.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.2.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.2.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.2.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.2.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.2.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.2.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.2.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.3.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.3.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.3.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.3.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.3.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.3.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.3.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.3.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.3.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.3.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.3.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.3.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.4.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.4.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.4.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.4.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.4.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.4.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.4.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.4.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.4.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.4.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.4.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.4.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.5.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.5.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.5.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.5.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.5.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.5.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.5.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.5.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.5.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.5.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.5.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.5.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.6.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.6.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.6.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.6.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.6.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.6.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.6.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.6.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.6.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.6.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.6.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.6.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.7.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.7.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.7.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.7.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.7.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.7.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.7.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.7.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.7.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.7.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.7.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.7.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.8.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.8.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.8.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.8.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.8.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.8.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.8.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.8.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.8.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.8.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.8.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.8.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.9.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.9.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.9.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.9.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.9.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.9.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.9.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.9.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.9.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.9.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.9.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.9.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.10.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.10.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.10.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.10.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.10.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.10.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.10.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.10.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.10.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.10.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.10.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.10.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.11.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.11.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.11.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.11.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.11.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.11.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.11.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.11.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.11.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.11.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.11.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.11.output.ef_ffn_adapter.up_proj.bias
+Running tokenizer on dataset:   0%|          | 0/408 [00:00<?, ? examples/s]Running tokenizer on dataset: 100%|██████████| 408/408 [00:00<00:00, 3952.59 examples/s]Running tokenizer on dataset: 100%|██████████| 408/408 [00:00<00:00, 3854.31 examples/s]
+12/28/2026 05:20:10 - INFO - __main__ -   Sample 2619 of the training set: {'sentence1': 'The proceedings were taken up with prosecutors outlining their case against Amrozi , reading 33 pages of documents outlining allegations against him .', 'sentence2': 'Proceedings were taken up with prosecutors outlining their case against Amrozi , reading a 33-page accusation letter to the court .', 'label': 1, 'idx': 2916, 'input_ids': [0, 133, 7069, 58, 551, 62, 19, 3659, 24387, 49, 403, 136, 1918, 1001, 6182, 2156, 2600, 2357, 6052, 9, 2339, 24387, 1857, 136, 123, 479, 2, 2, 10653, 32326, 1033, 58, 551, 62, 19, 3659, 24387, 49, 403, 136, 1918, 1001, 6182, 2156, 2600, 10, 2357, 12, 8596, 17984, 1601, 7, 5, 461, 479, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}.
+12/28/2026 05:20:10 - INFO - __main__ -   Sample 456 of the training set: {'sentence1': "Chechen officials working for the Moscow-backed government are a frequent target for rebels and tension is running high ahead of next Sunday 's presidential election in war-torn Chechnya .", 'sentence2': "Officials in Chechnya 's Moscow-backed government are a frequent target for rebels , and tension is running high ahead of Sunday 's presidential election in the war-ravaged region .", 'label': 1, 'idx': 509, 'input_ids': [0, 16764, 8224, 503, 447, 13, 5, 3467, 12, 6996, 168, 32, 10, 7690, 1002, 13, 7369, 8, 8556, 16, 878, 239, 789, 9, 220, 395, 128, 29, 1939, 729, 11, 997, 12, 25566, 3576, 13212, 2636, 479, 2, 2, 35779, 11, 3576, 13212, 2636, 128, 29, 3467, 12, 6996, 168, 32, 10, 7690, 1002, 13, 7369, 2156, 8, 8556, 16, 878, 239, 789, 9, 395, 128, 29, 1939, 729, 11, 5, 997, 12, 6472, 4628, 976, 479, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}.
+12/28/2026 05:20:10 - INFO - __main__ -   Sample 102 of the training set: {'sentence1': "Standard & Poor 's 500 stock index futures declined 4.40 points to 983.50 , while Nasdaq futures fell 6.5 points to 1,206.50 .", 'sentence2': "The Standard & Poor 's 500 Index was up 1.75 points , or 0.18 percent , to 977.68 .", 'label': 0, 'idx': 116, 'input_ids': [0, 35167, 359, 11253, 128, 29, 1764, 388, 1965, 5060, 1981, 204, 4, 1749, 332, 7, 361, 6361, 4, 1096, 2156, 150, 4417, 5946, 5060, 1064, 231, 4, 245, 332, 7, 112, 6, 27639, 4, 1096, 479, 2, 2, 133, 5787, 359, 11253, 128, 29, 1764, 4648, 21, 62, 112, 4, 2545, 332, 2156, 50, 321, 4, 1366, 135, 2156, 7, 361, 4718, 4, 4671, 479, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}.
+./run_glue_sparse.py:499: FutureWarning: load_metric is deprecated and will be removed in the next major version of datasets. Use 'evaluate.load' instead, from the new library 🤗 Evaluate: https://huggingface.co/docs/evaluate
+  metric = load_metric("glue", data_args.task_name)
+[INFO|trainer_sparse.py:527] 2026-12-28 05:20:11,728 >> The following columns in the training set  don't have a corresponding argument in `PETLEncModel.forward` and have been ignored: sentence2, idx, sentence1.
+[INFO|trainer_sparse.py:527] 2026-12-28 05:20:11,730 >> The following columns in the training set  don't have a corresponding argument in `PETLEncModel.forward` and have been ignored: sentence2, idx, sentence1.
+[INFO|trainer_sparse.py:1224] 2026-12-28 05:20:11,741 >> ***** Running training *****
+[INFO|trainer_sparse.py:1225] 2026-12-28 05:20:11,741 >>   Num examples = 3668
+[INFO|trainer_sparse.py:1226] 2026-12-28 05:20:11,741 >>   Num Epochs = 10
+[INFO|trainer_sparse.py:1227] 2026-12-28 05:20:11,741 >>   Instantaneous batch size per device = 48
+[INFO|trainer_sparse.py:1228] 2026-12-28 05:20:11,741 >>   Total train batch size (w. parallel, distributed & accumulation) = 48
+[INFO|trainer_sparse.py:1229] 2026-12-28 05:20:11,741 >>   Gradient Accumulation steps = 1
+[INFO|trainer_sparse.py:1230] 2026-12-28 05:20:11,741 >>   Total optimization steps = 770
+  0%|          | 0/770 [00:00<?, ?it/s]
+  0%|          | 0/1 [00:00<?, ?it/s][A
+100%|██████████| 1/1 [00:01<00:00,  1.70s/it][A100%|██████████| 1/1 [00:01<00:00,  1.70s/it]
+[INFO|trainer_sparse.py:1307] 2026-12-28 05:20:13,460 >> Sparsity is updated, now it is 0.25.
+  0%|          | 1/770 [00:02<26:40,  2.08s/it]  0%|          | 2/770 [00:02<13:41,  1.07s/it]  0%|          | 3/770 [00:02<09:33,  1.34it/s]  1%|          | 4/770 [00:03<07:37,  1.67it/s]  1%|          | 5/770 [00:03<06:33,  1.95it/s]  1%|          | 6/770 [00:03<05:53,  2.16it/s]  1%|          | 7/770 [00:04<05:30,  2.31it/s]  1%|          | 8/770 [00:04<05:14,  2.42it/s]  1%|          | 9/770 [00:05<05:03,  2.51it/s]  1%|▏         | 10/770 [00:05<04:55,  2.57it/s]                                                {'loss': 0.629, 'learning_rate': 9.870129870129871e-05, 'epoch': 0.13}
+  1%|▏         | 10/770 [00:05<04:55,  2.57it/s]  1%|▏         | 11/770 [00:05<04:50,  2.62it/s]  2%|▏         | 12/770 [00:06<04:46,  2.65it/s]  2%|▏         | 13/770 [00:06<04:44,  2.66it/s]  2%|▏         | 14/770 [00:06<04:42,  2.68it/s]  2%|▏         | 15/770 [00:07<04:41,  2.68it/s]  2%|▏         | 16/770 [00:07<04:40,  2.69it/s]  2%|▏         | 17/770 [00:07<04:38,  2.70it/s]  2%|▏         | 18/770 [00:08<04:37,  2.71it/s]  2%|▏         | 19/770 [00:08<04:36,  2.71it/s]  3%|▎         | 20/770 [00:09<04:36,  2.71it/s]                                                {'loss': 0.6333, 'learning_rate': 9.74025974025974e-05, 'epoch': 0.26}
+  3%|▎         | 20/770 [00:09<04:36,  2.71it/s]  3%|▎         | 21/770 [00:09<04:36,  2.71it/s]  3%|▎         | 22/770 [00:09<04:35,  2.72it/s]  3%|▎         | 23/770 [00:10<04:34,  2.72it/s]  3%|▎         | 24/770 [00:10<04:34,  2.72it/s]  3%|▎         | 25/770 [00:10<04:34,  2.71it/s]  3%|▎         | 26/770 [00:11<04:33,  2.72it/s]  4%|▎         | 27/770 [00:11<04:34,  2.71it/s]  4%|▎         | 28/770 [00:12<04:34,  2.70it/s]  4%|▍         | 29/770 [00:12<04:33,  2.70it/s]  4%|▍         | 30/770 [00:12<04:33,  2.70it/s]                                                {'loss': 0.6104, 'learning_rate': 9.610389610389611e-05, 'epoch': 0.39}
+  4%|▍         | 30/770 [00:12<04:33,  2.70it/s]  4%|▍         | 31/770 [00:13<04:32,  2.71it/s]  4%|▍         | 32/770 [00:13<04:32,  2.71it/s]  4%|▍         | 33/770 [00:13<04:32,  2.70it/s]  4%|▍         | 34/770 [00:14<04:32,  2.70it/s]  5%|▍         | 35/770 [00:14<04:31,  2.71it/s]  5%|▍         | 36/770 [00:14<04:30,  2.72it/s]  5%|▍         | 37/770 [00:15<04:30,  2.71it/s]  5%|▍         | 38/770 [00:15<04:29,  2.72it/s]  5%|▌         | 39/770 [00:16<04:29,  2.72it/s]  5%|▌         | 40/770 [00:16<04:29,  2.70it/s]                                                {'loss': 0.63, 'learning_rate': 9.480519480519481e-05, 'epoch': 0.52}
+  5%|▌         | 40/770 [00:16<04:29,  2.70it/s]  5%|▌         | 41/770 [00:16<04:30,  2.70it/s]  5%|▌         | 42/770 [00:17<04:28,  2.71it/s]  6%|▌         | 43/770 [00:17<04:28,  2.71it/s]  6%|▌         | 44/770 [00:17<04:28,  2.71it/s]  6%|▌         | 45/770 [00:18<04:27,  2.71it/s]  6%|▌         | 46/770 [00:18<04:27,  2.71it/s]  6%|▌         | 47/770 [00:19<04:27,  2.70it/s]  6%|▌         | 48/770 [00:19<04:26,  2.71it/s]  6%|▋         | 49/770 [00:19<04:26,  2.70it/s]  6%|▋         | 50/770 [00:20<04:26,  2.70it/s]                                                {'loss': 0.5976, 'learning_rate': 9.35064935064935e-05, 'epoch': 0.65}
+  6%|▋         | 50/770 [00:20<04:26,  2.70it/s]  7%|▋         | 51/770 [00:20<04:26,  2.70it/s]  7%|▋         | 52/770 [00:20<04:25,  2.70it/s]  7%|▋         | 53/770 [00:21<04:26,  2.69it/s]  7%|▋         | 54/770 [00:21<04:26,  2.68it/s]  7%|▋         | 55/770 [00:22<04:25,  2.70it/s]  7%|▋         | 56/770 [00:22<04:24,  2.70it/s]  7%|▋         | 57/770 [00:22<04:24,  2.69it/s]  8%|▊         | 58/770 [00:23<04:23,  2.70it/s]  8%|▊         | 59/770 [00:23<04:23,  2.70it/s]  8%|▊         | 60/770 [00:23<04:23,  2.69it/s]                                                {'loss': 0.5666, 'learning_rate': 9.220779220779221e-05, 'epoch': 0.78}
+  8%|▊         | 60/770 [00:23<04:23,  2.69it/s]  8%|▊         | 61/770 [00:24<04:22,  2.70it/s]  8%|▊         | 62/770 [00:24<04:22,  2.70it/s]  8%|▊         | 63/770 [00:24<04:22,  2.70it/s]  8%|▊         | 64/770 [00:25<04:22,  2.69it/s]  8%|▊         | 65/770 [00:25<04:22,  2.69it/s]  9%|▊         | 66/770 [00:26<04:21,  2.69it/s]  9%|▊         | 67/770 [00:26<04:21,  2.69it/s]  9%|▉         | 68/770 [00:26<04:20,  2.69it/s]  9%|▉         | 69/770 [00:27<04:20,  2.69it/s]  9%|▉         | 70/770 [00:27<04:20,  2.69it/s]                                                {'loss': 0.545, 'learning_rate': 9.090909090909092e-05, 'epoch': 0.91}
+  9%|▉         | 70/770 [00:27<04:20,  2.69it/s]  9%|▉         | 71/770 [00:27<04:20,  2.69it/s]  9%|▉         | 72/770 [00:28<04:19,  2.69it/s]  9%|▉         | 73/770 [00:28<04:19,  2.69it/s] 10%|▉         | 74/770 [00:29<04:18,  2.69it/s] 10%|▉         | 75/770 [00:29<04:18,  2.69it/s] 10%|▉         | 76/770 [00:29<04:18,  2.68it/s] 10%|█         | 77/770 [00:29<03:33,  3.25it/s] 10%|█         | 78/770 [00:30<03:46,  3.06it/s] 10%|█         | 79/770 [00:30<03:55,  2.93it/s] 10%|█         | 80/770 [00:31<04:02,  2.85it/s]                                                {'loss': 0.5469, 'learning_rate': 8.961038961038961e-05, 'epoch': 1.04}
+ 10%|█         | 80/770 [00:31<04:02,  2.85it/s] 11%|█         | 81/770 [00:31<04:06,  2.79it/s] 11%|█         | 82/770 [00:31<04:08,  2.76it/s] 11%|█         | 83/770 [00:32<04:11,  2.73it/s] 11%|█         | 84/770 [00:32<04:13,  2.71it/s] 11%|█         | 85/770 [00:32<04:13,  2.70it/s] 11%|█         | 86/770 [00:33<04:13,  2.70it/s] 11%|█▏        | 87/770 [00:33<04:13,  2.69it/s] 11%|█▏        | 88/770 [00:34<04:14,  2.68it/s] 12%|█▏        | 89/770 [00:34<04:13,  2.68it/s] 12%|█▏        | 90/770 [00:34<04:13,  2.68it/s]                                                {'loss': 0.5066, 'learning_rate': 8.831168831168831e-05, 'epoch': 1.17}
+ 12%|█▏        | 90/770 [00:34<04:13,  2.68it/s] 12%|█▏        | 91/770 [00:35<04:13,  2.68it/s] 12%|█▏        | 92/770 [00:35<04:14,  2.67it/s] 12%|█▏        | 93/770 [00:35<04:13,  2.67it/s] 12%|█▏        | 94/770 [00:36<04:12,  2.68it/s] 12%|█▏        | 95/770 [00:36<04:12,  2.68it/s] 12%|█▏        | 96/770 [00:37<04:11,  2.68it/s] 13%|█▎        | 97/770 [00:37<04:11,  2.67it/s] 13%|█▎        | 98/770 [00:37<04:11,  2.67it/s] 13%|█▎        | 99/770 [00:38<04:11,  2.67it/s] 13%|█▎        | 100/770 [00:38<04:10,  2.68it/s]                                                 {'loss': 0.5008, 'learning_rate': 8.701298701298701e-05, 'epoch': 1.3}
+ 13%|█▎        | 100/770 [00:38<04:10,  2.68it/s] 13%|█▎        | 101/770 [00:38<04:09,  2.68it/s] 13%|█▎        | 102/770 [00:39<04:10,  2.67it/s] 13%|█▎        | 103/770 [00:39<04:10,  2.66it/s] 14%|█▎        | 104/770 [00:40<04:09,  2.67it/s] 14%|█▎        | 105/770 [00:40<04:08,  2.67it/s] 14%|█▍        | 106/770 [00:40<04:08,  2.67it/s] 14%|█▍        | 107/770 [00:41<04:08,  2.67it/s] 14%|█▍        | 108/770 [00:41<04:07,  2.67it/s] 14%|█▍        | 109/770 [00:41<04:07,  2.67it/s] 14%|█▍        | 110/770 [00:42<04:08,  2.66it/s]                                                 {'loss': 0.5042, 'learning_rate': 8.571428571428571e-05, 'epoch': 1.43}
+ 14%|█▍        | 110/770 [00:42<04:08,  2.66it/s] 14%|█▍        | 111/770 [00:42<04:08,  2.65it/s] 15%|█▍        | 112/770 [00:43<04:08,  2.65it/s] 15%|█▍        | 113/770 [00:43<04:06,  2.66it/s] 15%|█▍        | 114/770 [00:43<04:06,  2.66it/s] 15%|█▍        | 115/770 [00:44<04:07,  2.65it/s] 15%|█▌        | 116/770 [00:44<04:07,  2.64it/s] 15%|█▌        | 117/770 [00:44<04:07,  2.64it/s] 15%|█▌        | 118/770 [00:45<04:05,  2.65it/s] 15%|█▌        | 119/770 [00:45<04:05,  2.66it/s] 16%|█▌        | 120/770 [00:46<04:04,  2.66it/s]                                                 {'loss': 0.497, 'learning_rate': 8.441558441558442e-05, 'epoch': 1.56}
+ 16%|█▌        | 120/770 [00:46<04:04,  2.66it/s] 16%|█▌        | 121/770 [00:46<04:03,  2.66it/s] 16%|█▌        | 122/770 [00:46<04:03,  2.66it/s] 16%|█▌        | 123/770 [00:47<04:03,  2.65it/s] 16%|█▌        | 124/770 [00:47<04:04,  2.65it/s] 16%|█▌        | 125/770 [00:47<04:03,  2.64it/s] 16%|█▋        | 126/770 [00:48<04:03,  2.65it/s] 16%|█▋        | 127/770 [00:48<04:02,  2.65it/s] 17%|█▋        | 128/770 [00:49<04:01,  2.66it/s] 17%|█▋        | 129/770 [00:49<04:01,  2.66it/s] 17%|█▋        | 130/770 [00:49<04:01,  2.65it/s]                                                 {'loss': 0.4454, 'learning_rate': 8.311688311688312e-05, 'epoch': 1.69}
+ 17%|█▋        | 130/770 [00:49<04:01,  2.65it/s] 17%|█▋        | 131/770 [00:50<04:01,  2.64it/s] 17%|█▋        | 132/770 [00:50<04:01,  2.64it/s] 17%|█▋        | 133/770 [00:50<04:00,  2.64it/s] 17%|█▋        | 134/770 [00:51<04:00,  2.64it/s] 18%|█▊        | 135/770 [00:51<04:00,  2.64it/s] 18%|█▊        | 136/770 [00:52<03:59,  2.64it/s] 18%|█▊        | 137/770 [00:52<03:59,  2.65it/s] 18%|█▊        | 138/770 [00:52<03:59,  2.64it/s] 18%|█▊        | 139/770 [00:53<03:59,  2.64it/s] 18%|█▊        | 140/770 [00:53<03:58,  2.64it/s]                                                 {'loss': 0.4554, 'learning_rate': 8.181818181818183e-05, 'epoch': 1.82}
+ 18%|█▊        | 140/770 [00:53<03:58,  2.64it/s] 18%|█▊        | 141/770 [00:54<03:57,  2.65it/s] 18%|█▊        | 142/770 [00:54<03:57,  2.64it/s] 19%|█▊        | 143/770 [00:54<03:57,  2.64it/s] 19%|█▊        | 144/770 [00:55<03:58,  2.63it/s] 19%|█▉        | 145/770 [00:55<03:57,  2.63it/s] 19%|█▉        | 146/770 [00:55<03:57,  2.63it/s] 19%|█▉        | 147/770 [00:56<03:57,  2.62it/s] 19%|█▉        | 148/770 [00:56<03:56,  2.63it/s] 19%|█▉        | 149/770 [00:57<03:55,  2.63it/s] 19%|█▉        | 150/770 [00:57<03:55,  2.64it/s]                                                 {'loss': 0.4549, 'learning_rate': 8.051948051948052e-05, 'epoch': 1.95}
+ 19%|█▉        | 150/770 [00:57<03:55,  2.64it/s] 20%|█▉        | 151/770 [00:57<03:55,  2.63it/s] 20%|█▉        | 152/770 [00:58<03:54,  2.64it/s] 20%|█▉        | 153/770 [00:58<03:54,  2.63it/s] 20%|██        | 154/770 [00:58<03:14,  3.16it/s] 20%|██        | 155/770 [00:59<03:26,  2.98it/s] 20%|██        | 156/770 [00:59<03:34,  2.87it/s] 20%|██        | 157/770 [00:59<03:40,  2.79it/s] 21%|██        | 158/770 [01:00<03:44,  2.73it/s] 21%|██        | 159/770 [01:00<03:47,  2.69it/s] 21%|██        | 160/770 [01:01<03:48,  2.67it/s]                                                 {'loss': 0.4501, 'learning_rate': 7.922077922077923e-05, 'epoch': 2.08}
+ 21%|██        | 160/770 [01:01<03:48,  2.67it/s] 21%|██        | 161/770 [01:01<03:48,  2.66it/s] 21%|██        | 162/770 [01:01<03:49,  2.65it/s] 21%|██        | 163/770 [01:02<03:49,  2.64it/s] 21%|██▏       | 164/770 [01:02<03:49,  2.64it/s] 21%|██▏       | 165/770 [01:02<03:49,  2.64it/s] 22%|██▏       | 166/770 [01:03<03:49,  2.63it/s] 22%|██▏       | 167/770 [01:03<03:48,  2.64it/s] 22%|██▏       | 168/770 [01:04<03:48,  2.63it/s] 22%|██▏       | 169/770 [01:04<03:48,  2.63it/s] 22%|██▏       | 170/770 [01:04<03:48,  2.63it/s]                                                 {'loss': 0.4831, 'learning_rate': 7.792207792207793e-05, 'epoch': 2.21}
+ 22%|██▏       | 170/770 [01:04<03:48,  2.63it/s] 22%|██▏       | 171/770 [01:05<03:47,  2.63it/s] 22%|██▏       | 172/770 [01:05<03:46,  2.64it/s] 22%|██▏       | 173/770 [01:05<03:46,  2.63it/s] 23%|██▎       | 174/770 [01:06<03:46,  2.63it/s] 23%|██▎       | 175/770 [01:06<03:46,  2.62it/s] 23%|██▎       | 176/770 [01:07<03:47,  2.61it/s] 23%|██▎       | 177/770 [01:07<03:47,  2.61it/s] 23%|██▎       | 178/770 [01:07<03:46,  2.62it/s] 23%|██▎       | 179/770 [01:08<03:46,  2.61it/s] 23%|██▎       | 180/770 [01:08<03:46,  2.61it/s]                                                 {'loss': 0.4211, 'learning_rate': 7.662337662337662e-05, 'epoch': 2.34}
+ 23%|██▎       | 180/770 [01:08<03:46,  2.61it/s] 24%|██▎       | 181/770 [01:09<03:45,  2.61it/s] 24%|██▎       | 182/770 [01:09<03:44,  2.62it/s] 24%|██▍       | 183/770 [01:09<03:44,  2.61it/s] 24%|██▍       | 184/770 [01:10<03:44,  2.61it/s] 24%|██▍       | 185/770 [01:10<03:43,  2.62it/s] 24%|██▍       | 186/770 [01:10<03:43,  2.61it/s] 24%|██▍       | 187/770 [01:11<03:42,  2.62it/s] 24%|██▍       | 188/770 [01:11<03:42,  2.62it/s] 25%|██▍       | 189/770 [01:12<03:41,  2.62it/s] 25%|██▍       | 190/770 [01:12<03:41,  2.61it/s]                                                 {'loss': 0.3966, 'learning_rate': 7.532467532467533e-05, 'epoch': 2.47}
+ 25%|██▍       | 190/770 [01:12<03:41,  2.61it/s] 25%|██▍       | 191/770 [01:12<03:41,  2.61it/s] 25%|██▍       | 192/770 [01:13<03:41,  2.61it/s] 25%|██▌       | 193/770 [01:13<03:40,  2.61it/s] 25%|██▌       | 194/770 [01:14<03:40,  2.61it/s] 25%|██▌       | 195/770 [01:14<03:40,  2.61it/s] 25%|██▌       | 196/770 [01:14<03:40,  2.61it/s] 26%|██▌       | 197/770 [01:15<03:39,  2.61it/s] 26%|██▌       | 198/770 [01:15<03:39,  2.60it/s] 26%|██▌       | 199/770 [01:15<03:38,  2.61it/s] 26%|██▌       | 200/770 [01:16<03:38,  2.61it/s]                                                 {'loss': 0.3907, 'learning_rate': 7.402597402597404e-05, 'epoch': 2.6}
+ 26%|██▌       | 200/770 [01:16<03:38,  2.61it/s] 26%|██▌       | 201/770 [01:16<03:38,  2.61it/s] 26%|██▌       | 202/770 [01:17<03:38,  2.60it/s] 26%|██▋       | 203/770 [01:17<03:38,  2.60it/s] 26%|██▋       | 204/770 [01:17<03:38,  2.60it/s] 27%|██▋       | 205/770 [01:18<03:37,  2.60it/s] 27%|██▋       | 206/770 [01:18<03:36,  2.61it/s] 27%|██▋       | 207/770 [01:19<03:35,  2.61it/s] 27%|██▋       | 208/770 [01:19<03:35,  2.61it/s] 27%|██▋       | 209/770 [01:19<03:35,  2.60it/s] 27%|██▋       | 210/770 [01:20<03:35,  2.60it/s]                                                 {'loss': 0.3739, 'learning_rate': 7.272727272727273e-05, 'epoch': 2.73}
+ 27%|██▋       | 210/770 [01:20<03:35,  2.60it/s] 27%|██▋       | 211/770 [01:20<03:34,  2.60it/s] 28%|██▊       | 212/770 [01:20<03:34,  2.60it/s] 28%|██▊       | 213/770 [01:21<03:34,  2.60it/s] 28%|██▊       | 214/770 [01:21<03:33,  2.60it/s] 28%|██▊       | 215/770 [01:22<03:33,  2.60it/s] 28%|██▊       | 216/770 [01:22<03:33,  2.59it/s] 28%|██▊       | 217/770 [01:22<03:33,  2.59it/s] 28%|██▊       | 218/770 [01:23<03:32,  2.59it/s] 28%|██▊       | 219/770 [01:23<03:33,  2.59it/s] 29%|██▊       | 220/770 [01:24<03:32,  2.58it/s]                                                 {'loss': 0.3873, 'learning_rate': 7.142857142857143e-05, 'epoch': 2.86}
+ 29%|██▊       | 220/770 [01:24<03:32,  2.58it/s] 29%|██▊       | 221/770 [01:24<03:31,  2.59it/s] 29%|██▉       | 222/770 [01:24<03:31,  2.59it/s] 29%|██▉       | 223/770 [01:25<03:32,  2.58it/s] 29%|██▉       | 224/770 [01:25<03:31,  2.58it/s] 29%|██▉       | 225/770 [01:25<03:30,  2.58it/s] 29%|██▉       | 226/770 [01:26<03:30,  2.59it/s] 29%|██▉       | 227/770 [01:26<03:30,  2.58it/s] 30%|██▉       | 228/770 [01:27<03:30,  2.58it/s] 30%|██▉       | 229/770 [01:27<03:30,  2.58it/s] 30%|██▉       | 230/770 [01:27<03:29,  2.58it/s]                                                 {'loss': 0.3412, 'learning_rate': 7.012987012987014e-05, 'epoch': 2.99}
+ 30%|██▉       | 230/770 [01:27<03:29,  2.58it/s] 30%|███       | 231/770 [01:28<02:52,  3.12it/s] 30%|███       | 232/770 [01:28<03:03,  2.93it/s] 30%|███       | 233/770 [01:28<03:10,  2.82it/s] 30%|███       | 234/770 [01:29<03:15,  2.75it/s] 31%|███       | 235/770 [01:29<03:18,  2.69it/s] 31%|███       | 236/770 [01:29<03:20,  2.66it/s] 31%|███       | 237/770 [01:30<03:22,  2.63it/s] 31%|███       | 238/770 [01:30<03:23,  2.61it/s] 31%|███       | 239/770 [01:31<03:24,  2.60it/s] 31%|███       | 240/770 [01:31<03:24,  2.59it/s]                                                 {'loss': 0.3071, 'learning_rate': 6.883116883116883e-05, 'epoch': 3.12}
+ 31%|███       | 240/770 [01:31<03:24,  2.59it/s] 31%|███▏      | 241/770 [01:31<03:24,  2.59it/s] 31%|███▏      | 242/770 [01:32<03:23,  2.59it/s] 32%|███▏      | 243/770 [01:32<03:23,  2.59it/s] 32%|███▏      | 244/770 [01:33<03:23,  2.58it/s] 32%|███▏      | 245/770 [01:33<03:23,  2.59it/s] 32%|███▏      | 246/770 [01:33<03:23,  2.58it/s] 32%|███▏      | 247/770 [01:34<03:23,  2.57it/s] 32%|███▏      | 248/770 [01:34<03:23,  2.57it/s] 32%|███▏      | 249/770 [01:35<03:22,  2.57it/s] 32%|███▏      | 250/770 [01:35<03:22,  2.57it/s]                                                 {'loss': 0.4204, 'learning_rate': 6.753246753246754e-05, 'epoch': 3.25}
+ 32%|███▏      | 250/770 [01:35<03:22,  2.57it/s] 33%|███▎      | 251/770 [01:35<03:21,  2.58it/s] 33%|███▎      | 252/770 [01:36<03:21,  2.57it/s] 33%|███▎      | 253/770 [01:36<03:20,  2.57it/s] 33%|███▎      | 254/770 [01:36<03:20,  2.57it/s] 33%|███▎      | 255/770 [01:37<03:20,  2.56it/s] 33%|███▎      | 256/770 [01:37<03:20,  2.56it/s] 33%|███▎      | 257/770 [01:38<03:19,  2.57it/s] 34%|███▎      | 258/770 [01:38<03:19,  2.57it/s] 34%|███▎      | 259/770 [01:38<03:18,  2.57it/s] 34%|███▍      | 260/770 [01:39<03:17,  2.58it/s]                                                 {'loss': 0.3888, 'learning_rate': 6.623376623376624e-05, 'epoch': 3.38}
+ 34%|███▍      | 260/770 [01:39<03:17,  2.58it/s] 34%|███▍      | 261/770 [01:39<03:17,  2.58it/s] 34%|███▍      | 262/770 [01:40<03:17,  2.57it/s] 34%|███▍      | 263/770 [01:40<03:17,  2.57it/s] 34%|███▍      | 264/770 [01:40<03:16,  2.57it/s] 34%|███▍      | 265/770 [01:41<03:16,  2.57it/s] 35%|███▍      | 266/770 [01:41<03:16,  2.56it/s] 35%|███▍      | 267/770 [01:42<03:15,  2.57it/s] 35%|███▍      | 268/770 [01:42<03:15,  2.56it/s] 35%|███▍      | 269/770 [01:42<03:15,  2.57it/s] 35%|███▌      | 270/770 [01:43<03:14,  2.57it/s]                                                 {'loss': 0.3362, 'learning_rate': 6.493506493506494e-05, 'epoch': 3.51}
+ 35%|███▌      | 270/770 [01:43<03:14,  2.57it/s] 35%|███▌      | 271/770 [01:43<03:14,  2.56it/s] 35%|███▌      | 272/770 [01:44<03:14,  2.56it/s] 35%|███▌      | 273/770 [01:44<03:14,  2.56it/s] 36%|███▌      | 274/770 [01:44<03:14,  2.55it/s] 36%|███▌      | 275/770 [01:45<03:13,  2.56it/s] 36%|███▌      | 276/770 [01:45<03:13,  2.56it/s] 36%|███▌      | 277/770 [01:45<03:12,  2.56it/s] 36%|███▌      | 278/770 [01:46<03:12,  2.56it/s] 36%|███▌      | 279/770 [01:46<03:11,  2.56it/s] 36%|███▋      | 280/770 [01:47<03:11,  2.57it/s]                                                 {'loss': 0.3576, 'learning_rate': 6.363636363636364e-05, 'epoch': 3.64}
+ 36%|███▋      | 280/770 [01:47<03:11,  2.57it/s] 36%|███▋      | 281/770 [01:47<03:10,  2.56it/s] 37%|███▋      | 282/770 [01:47<03:10,  2.56it/s] 37%|███▋      | 283/770 [01:48<03:09,  2.57it/s] 37%|███▋      | 284/770 [01:48<03:09,  2.56it/s] 37%|███▋      | 285/770 [01:49<03:09,  2.56it/s] 37%|███▋      | 286/770 [01:49<03:09,  2.56it/s] 37%|███▋      | 287/770 [01:49<03:09,  2.55it/s] 37%|███▋      | 288/770 [01:50<03:08,  2.55it/s] 38%|███▊      | 289/770 [01:50<03:08,  2.55it/s] 38%|███▊      | 290/770 [01:51<03:07,  2.56it/s]                                                 {'loss': 0.3561, 'learning_rate': 6.233766233766233e-05, 'epoch': 3.77}
+ 38%|███▊      | 290/770 [01:51<03:07,  2.56it/s] 38%|███▊      | 291/770 [01:51<03:07,  2.56it/s] 38%|███▊      | 292/770 [01:51<03:07,  2.55it/s] 38%|███▊      | 293/770 [01:52<03:06,  2.55it/s] 38%|███▊      | 294/770 [01:52<03:06,  2.55it/s] 38%|███▊      | 295/770 [01:53<03:05,  2.56it/s] 38%|███▊      | 296/770 [01:53<03:05,  2.56it/s] 39%|███▊      | 297/770 [01:53<03:05,  2.55it/s] 39%|███▊      | 298/770 [01:54<03:05,  2.55it/s] 39%|███▉      | 299/770 [01:54<03:05,  2.55it/s] 39%|███▉      | 300/770 [01:54<03:04,  2.54it/s]                                                 {'loss': 0.3633, 'learning_rate': 6.103896103896104e-05, 'epoch': 3.9}
+ 39%|███▉      | 300/770 [01:54<03:04,  2.54it/s] 39%|███▉      | 301/770 [01:55<03:04,  2.54it/s] 39%|███▉      | 302/770 [01:55<03:03,  2.54it/s] 39%|███▉      | 303/770 [01:56<03:03,  2.54it/s] 39%|███▉      | 304/770 [01:56<03:03,  2.54it/s] 40%|███▉      | 305/770 [01:56<03:02,  2.54it/s] 40%|███▉      | 306/770 [01:57<03:02,  2.54it/s] 40%|███▉      | 307/770 [01:57<03:02,  2.54it/s] 40%|████      | 308/770 [01:57<02:30,  3.07it/s] 40%|████      | 309/770 [01:58<02:39,  2.89it/s] 40%|████      | 310/770 [01:58<02:45,  2.78it/s]                                                 {'loss': 0.405, 'learning_rate': 5.9740259740259744e-05, 'epoch': 4.03}
+ 40%|████      | 310/770 [01:58<02:45,  2.78it/s] 40%|████      | 311/770 [01:59<02:50,  2.70it/s] 41%|████      | 312/770 [01:59<02:53,  2.64it/s] 41%|████      | 313/770 [01:59<02:55,  2.60it/s] 41%|████      | 314/770 [02:00<02:57,  2.57it/s] 41%|████      | 315/770 [02:00<02:57,  2.56it/s] 41%|████      | 316/770 [02:01<02:57,  2.56it/s] 41%|████      | 317/770 [02:01<02:58,  2.54it/s] 41%|████▏     | 318/770 [02:01<02:58,  2.53it/s] 41%|████▏     | 319/770 [02:02<02:58,  2.52it/s] 42%|████▏     | 320/770 [02:02<02:57,  2.53it/s]                                                 {'loss': 0.319, 'learning_rate': 5.844155844155844e-05, 'epoch': 4.16}
+ 42%|████▏     | 320/770 [02:02<02:57,  2.53it/s] 42%|████▏     | 321/770 [02:03<02:57,  2.53it/s] 42%|████▏     | 322/770 [02:03<02:56,  2.54it/s] 42%|████▏     | 323/770 [02:03<02:55,  2.54it/s] 42%|████▏     | 324/770 [02:04<02:55,  2.55it/s] 42%|████▏     | 325/770 [02:04<02:54,  2.55it/s] 42%|████▏     | 326/770 [02:04<02:54,  2.55it/s] 42%|████▏     | 327/770 [02:05<02:53,  2.55it/s] 43%|████▎     | 328/770 [02:05<02:53,  2.55it/s] 43%|████▎     | 329/770 [02:06<02:53,  2.55it/s] 43%|████▎     | 330/770 [02:06<02:52,  2.55it/s]                                                 {'loss': 0.3238, 'learning_rate': 5.714285714285714e-05, 'epoch': 4.29}
+ 43%|████▎     | 330/770 [02:06<02:52,  2.55it/s] 43%|████▎     | 331/770 [02:06<02:52,  2.54it/s] 43%|████▎     | 332/770 [02:07<02:52,  2.53it/s] 43%|████▎     | 333/770 [02:07<02:52,  2.54it/s] 43%|████▎     | 334/770 [02:08<02:51,  2.54it/s] 44%|████▎     | 335/770 [02:08<02:51,  2.54it/s] 44%|████▎     | 336/770 [02:08<02:50,  2.55it/s] 44%|████▍     | 337/770 [02:09<02:49,  2.55it/s] 44%|████▍     | 338/770 [02:09<02:48,  2.56it/s] 44%|████▍     | 339/770 [02:10<02:48,  2.56it/s] 44%|████▍     | 340/770 [02:10<02:47,  2.56it/s]                                                 {'loss': 0.3364, 'learning_rate': 5.584415584415584e-05, 'epoch': 4.42}
+ 44%|████▍     | 340/770 [02:10<02:47,  2.56it/s] 44%|████▍     | 341/770 [02:10<02:47,  2.56it/s] 44%|████▍     | 342/770 [02:11<02:47,  2.56it/s] 45%|████▍     | 343/770 [02:11<02:47,  2.55it/s] 45%|████▍     | 344/770 [02:12<02:47,  2.55it/s] 45%|████▍     | 345/770 [02:12<02:46,  2.55it/s] 45%|████▍     | 346/770 [02:12<02:46,  2.55it/s] 45%|████▌     | 347/770 [02:13<02:45,  2.56it/s] 45%|████▌     | 348/770 [02:13<02:44,  2.57it/s] 45%|████▌     | 349/770 [02:14<02:43,  2.57it/s] 45%|████▌     | 350/770 [02:14<02:42,  2.58it/s]                                                 {'loss': 0.3147, 'learning_rate': 5.4545454545454546e-05, 'epoch': 4.55}
+ 45%|████▌     | 350/770 [02:14<02:42,  2.58it/s] 46%|████▌     | 351/770 [02:14<02:43,  2.57it/s] 46%|████▌     | 352/770 [02:15<02:42,  2.57it/s] 46%|████▌     | 353/770 [02:15<02:42,  2.57it/s] 46%|████▌     | 354/770 [02:15<02:41,  2.57it/s] 46%|████▌     | 355/770 [02:16<02:41,  2.57it/s] 46%|████▌     | 356/770 [02:16<02:40,  2.57it/s] 46%|████▋     | 357/770 [02:17<02:40,  2.57it/s] 46%|████▋     | 358/770 [02:17<02:40,  2.57it/s] 47%|████▋     | 359/770 [02:17<02:39,  2.58it/s] 47%|████▋     | 360/770 [02:18<02:39,  2.58it/s]                                                 {'loss': 0.3576, 'learning_rate': 5.3246753246753245e-05, 'epoch': 4.68}
+ 47%|████▋     | 360/770 [02:18<02:39,  2.58it/s] 47%|████▋     | 361/770 [02:18<02:39,  2.57it/s] 47%|████▋     | 362/770 [02:19<02:39,  2.57it/s] 47%|████▋     | 363/770 [02:19<02:38,  2.56it/s] 47%|████▋     | 364/770 [02:19<02:38,  2.57it/s] 47%|████▋     | 365/770 [02:20<02:37,  2.57it/s] 48%|████▊     | 366/770 [02:20<02:37,  2.56it/s] 48%|████▊     | 367/770 [02:21<02:37,  2.57it/s] 48%|████▊     | 368/770 [02:21<02:36,  2.57it/s] 48%|████▊     | 369/770 [02:21<02:36,  2.57it/s] 48%|████▊     | 370/770 [02:22<02:35,  2.57it/s]                                                 {'loss': 0.3419, 'learning_rate': 5.1948051948051944e-05, 'epoch': 4.81}
+ 48%|████▊     | 370/770 [02:22<02:35,  2.57it/s] 48%|████▊     | 371/770 [02:22<02:35,  2.56it/s] 48%|████▊     | 372/770 [02:22<02:35,  2.56it/s] 48%|████▊     | 373/770 [02:23<02:34,  2.56it/s] 49%|████▊     | 374/770 [02:23<02:34,  2.57it/s] 49%|████▊     | 375/770 [02:24<02:33,  2.57it/s] 49%|████▉     | 376/770 [02:24<02:33,  2.57it/s] 49%|████▉     | 377/770 [02:24<02:32,  2.57it/s] 49%|████▉     | 378/770 [02:25<02:32,  2.57it/s] 49%|████▉     | 379/770 [02:25<02:32,  2.57it/s] 49%|████▉     | 380/770 [02:26<02:31,  2.57it/s]                                                 {'loss': 0.3169, 'learning_rate': 5.064935064935065e-05, 'epoch': 4.94}
+ 49%|████▉     | 380/770 [02:26<02:31,  2.57it/s] 49%|████▉     | 381/770 [02:26<02:31,  2.56it/s] 50%|████▉     | 382/770 [02:26<02:31,  2.57it/s] 50%|████▉     | 383/770 [02:27<02:30,  2.57it/s] 50%|████▉     | 384/770 [02:27<02:29,  2.57it/s] 50%|█████     | 385/770 [02:27<02:03,  3.11it/s] 50%|█████     | 386/770 [02:28<02:11,  2.92it/s] 50%|█████     | 387/770 [02:28<02:16,  2.80it/s] 50%|█████     | 388/770 [02:28<02:20,  2.73it/s] 51%|█████     | 389/770 [02:29<02:22,  2.68it/s] 51%|█████     | 390/770 [02:29<02:23,  2.65it/s]                                                 {'loss': 0.329, 'learning_rate': 4.9350649350649355e-05, 'epoch': 5.06}
+ 51%|█████     | 390/770 [02:29<02:23,  2.65it/s] 51%|█████     | 391/770 [02:30<02:24,  2.62it/s] 51%|█████     | 392/770 [02:30<02:24,  2.61it/s] 51%|█████     | 393/770 [02:30<02:24,  2.61it/s] 51%|█████     | 394/770 [02:31<02:24,  2.60it/s] 51%|█████▏    | 395/770 [02:31<02:24,  2.60it/s] 51%|█████▏    | 396/770 [02:32<02:24,  2.59it/s] 52%|█████▏    | 397/770 [02:32<02:24,  2.58it/s] 52%|█████▏    | 398/770 [02:32<02:24,  2.58it/s] 52%|█████▏    | 399/770 [02:33<02:23,  2.58it/s] 52%|█████▏    | 400/770 [02:33<02:23,  2.59it/s]                                                 {'loss': 0.3393, 'learning_rate': 4.8051948051948054e-05, 'epoch': 5.19}
+ 52%|█████▏    | 400/770 [02:33<02:23,  2.59it/s] 52%|█████▏    | 401/770 [02:34<02:22,  2.59it/s] 52%|█████▏    | 402/770 [02:34<02:22,  2.59it/s] 52%|█████▏    | 403/770 [02:34<02:22,  2.58it/s] 52%|█████▏    | 404/770 [02:35<02:21,  2.58it/s] 53%|█████▎    | 405/770 [02:35<02:21,  2.58it/s] 53%|█████▎    | 406/770 [02:35<02:21,  2.58it/s] 53%|█████▎    | 407/770 [02:36<02:21,  2.57it/s] 53%|█████▎    | 408/770 [02:36<02:20,  2.57it/s] 53%|█████▎    | 409/770 [02:37<02:19,  2.58it/s] 53%|█████▎    | 410/770 [02:37<02:19,  2.58it/s]                                                 {'loss': 0.2988, 'learning_rate': 4.675324675324675e-05, 'epoch': 5.32}
+ 53%|█████▎    | 410/770 [02:37<02:19,  2.58it/s] 53%|█████▎    | 411/770 [02:37<02:18,  2.59it/s] 54%|█████▎    | 412/770 [02:38<02:18,  2.59it/s] 54%|█████▎    | 413/770 [02:38<02:18,  2.58it/s] 54%|█████▍    | 414/770 [02:39<02:17,  2.58it/s] 54%|█████▍    | 415/770 [02:39<02:17,  2.59it/s] 54%|█████▍    | 416/770 [02:39<02:16,  2.59it/s] 54%|█████▍    | 417/770 [02:40<02:16,  2.59it/s] 54%|█████▍    | 418/770 [02:40<02:16,  2.59it/s] 54%|█████▍    | 419/770 [02:40<02:15,  2.59it/s] 55%|█████▍    | 420/770 [02:41<02:15,  2.58it/s]                                                 {'loss': 0.276, 'learning_rate': 4.545454545454546e-05, 'epoch': 5.45}
+ 55%|█████▍    | 420/770 [02:41<02:15,  2.58it/s] 55%|█████▍    | 421/770 [02:41<02:15,  2.58it/s] 55%|█████▍    | 422/770 [02:42<02:14,  2.59it/s] 55%|█████▍    | 423/770 [02:42<02:13,  2.59it/s] 55%|█████▌    | 424/770 [02:42<02:13,  2.59it/s] 55%|█████▌    | 425/770 [02:43<02:13,  2.58it/s] 55%|█████▌    | 426/770 [02:43<02:13,  2.58it/s] 55%|█████▌    | 427/770 [02:44<02:12,  2.58it/s] 56%|█████▌    | 428/770 [02:44<02:12,  2.59it/s] 56%|█████▌    | 429/770 [02:44<02:11,  2.59it/s] 56%|█████▌    | 430/770 [02:45<02:11,  2.58it/s]                                                 {'loss': 0.3139, 'learning_rate': 4.415584415584416e-05, 'epoch': 5.58}
+ 56%|█████▌    | 430/770 [02:45<02:11,  2.58it/s] 56%|█████▌    | 431/770 [02:45<02:11,  2.58it/s] 56%|█████▌    | 432/770 [02:46<02:10,  2.59it/s] 56%|█████▌    | 433/770 [02:46<02:10,  2.59it/s] 56%|█████▋    | 434/770 [02:46<02:09,  2.59it/s] 56%|█████▋    | 435/770 [02:47<02:09,  2.59it/s] 57%|█████▋    | 436/770 [02:47<02:09,  2.58it/s] 57%|█████▋    | 437/770 [02:47<02:09,  2.58it/s] 57%|█████▋    | 438/770 [02:48<02:08,  2.58it/s] 57%|█████▋    | 439/770 [02:48<02:08,  2.58it/s] 57%|█████▋    | 440/770 [02:49<02:07,  2.59it/s]                                                 {'loss': 0.3432, 'learning_rate': 4.2857142857142856e-05, 'epoch': 5.71}
+ 57%|█████▋    | 440/770 [02:49<02:07,  2.59it/s] 57%|█████▋    | 441/770 [02:49<02:06,  2.59it/s] 57%|█████▋    | 442/770 [02:49<02:06,  2.59it/s] 58%|█████▊    | 443/770 [02:50<02:06,  2.59it/s] 58%|█████▊    | 444/770 [02:50<02:06,  2.59it/s] 58%|█████▊    | 445/770 [02:51<02:05,  2.58it/s] 58%|█████▊    | 446/770 [02:51<02:05,  2.59it/s] 58%|█████▊    | 447/770 [02:51<02:04,  2.58it/s] 58%|█████▊    | 448/770 [02:52<02:04,  2.58it/s] 58%|█████▊    | 449/770 [02:52<02:04,  2.58it/s] 58%|█████▊    | 450/770 [02:52<02:03,  2.59it/s]                                                 {'loss': 0.3204, 'learning_rate': 4.155844155844156e-05, 'epoch': 5.84}
+ 58%|█████▊    | 450/770 [02:52<02:03,  2.59it/s] 59%|█████▊    | 451/770 [02:53<02:03,  2.58it/s] 59%|█████▊    | 452/770 [02:53<02:03,  2.58it/s] 59%|█████▉    | 453/770 [02:54<02:02,  2.58it/s] 59%|█████▉    | 454/770 [02:54<02:02,  2.58it/s] 59%|█████▉    | 455/770 [02:54<02:01,  2.59it/s] 59%|█████▉    | 456/770 [02:55<02:01,  2.58it/s] 59%|█████▉    | 457/770 [02:55<02:00,  2.59it/s] 59%|█████▉    | 458/770 [02:56<02:00,  2.59it/s] 60%|█████▉    | 459/770 [02:56<02:00,  2.59it/s] 60%|█████▉    | 460/770 [02:56<01:59,  2.58it/s]                                                 {'loss': 0.2938, 'learning_rate': 4.025974025974026e-05, 'epoch': 5.97}
+ 60%|█████▉    | 460/770 [02:56<01:59,  2.58it/s] 60%|█████▉    | 461/770 [02:57<01:59,  2.58it/s] 60%|██████    | 462/770 [02:57<01:38,  3.12it/s] 60%|██████    | 463/770 [02:57<01:44,  2.94it/s] 60%|██████    | 464/770 [02:58<01:47,  2.83it/s] 60%|██████    | 465/770 [02:58<01:50,  2.75it/s] 61%|██████    | 466/770 [02:58<01:52,  2.70it/s] 61%|██████    | 467/770 [02:59<01:53,  2.67it/s] 61%|██████    | 468/770 [02:59<01:54,  2.64it/s] 61%|██████    | 469/770 [03:00<01:54,  2.62it/s] 61%|██████    | 470/770 [03:00<01:54,  2.61it/s]                                                 {'loss': 0.2668, 'learning_rate': 3.8961038961038966e-05, 'epoch': 6.1}
+ 61%|██████    | 470/770 [03:00<01:54,  2.61it/s] 61%|██████    | 471/770 [03:00<01:54,  2.61it/s] 61%|██████▏   | 472/770 [03:01<01:54,  2.60it/s] 61%|██████▏   | 473/770 [03:01<01:54,  2.59it/s] 62%|██████▏   | 474/770 [03:02<01:54,  2.59it/s] 62%|██████▏   | 475/770 [03:02<01:54,  2.59it/s] 62%|██████▏   | 476/770 [03:02<01:53,  2.59it/s] 62%|██████▏   | 477/770 [03:03<01:53,  2.59it/s] 62%|██████▏   | 478/770 [03:03<01:53,  2.58it/s] 62%|██████▏   | 479/770 [03:03<01:52,  2.58it/s] 62%|██████▏   | 480/770 [03:04<01:52,  2.58it/s]                                                 {'loss': 0.3027, 'learning_rate': 3.7662337662337665e-05, 'epoch': 6.23}
+ 62%|██████▏   | 480/770 [03:04<01:52,  2.58it/s] 62%|██████▏   | 481/770 [03:04<01:51,  2.59it/s] 63%|██████▎   | 482/770 [03:05<01:51,  2.58it/s] 63%|██████▎   | 483/770 [03:05<01:51,  2.58it/s] 63%|██████▎   | 484/770 [03:05<01:50,  2.58it/s] 63%|██████▎   | 485/770 [03:06<01:50,  2.58it/s] 63%|██████▎   | 486/770 [03:06<01:49,  2.59it/s] 63%|██████▎   | 487/770 [03:07<01:49,  2.59it/s] 63%|██████▎   | 488/770 [03:07<01:49,  2.58it/s] 64%|██████▎   | 489/770 [03:07<01:49,  2.58it/s] 64%|██████▎   | 490/770 [03:08<01:48,  2.58it/s]                                                 {'loss': 0.2813, 'learning_rate': 3.6363636363636364e-05, 'epoch': 6.36}
+ 64%|██████▎   | 490/770 [03:08<01:48,  2.58it/s] 64%|██████▍   | 491/770 [03:08<01:48,  2.58it/s] 64%|██████▍   | 492/770 [03:08<01:47,  2.58it/s] 64%|██████▍   | 493/770 [03:09<01:47,  2.57it/s] 64%|██████▍   | 494/770 [03:09<01:46,  2.58it/s] 64%|██████▍   | 495/770 [03:10<01:46,  2.58it/s] 64%|██████▍   | 496/770 [03:10<01:46,  2.58it/s] 65%|██████▍   | 497/770 [03:10<01:45,  2.58it/s] 65%|██████▍   | 498/770 [03:11<01:45,  2.57it/s] 65%|██████▍   | 499/770 [03:11<01:45,  2.57it/s] 65%|██████▍   | 500/770 [03:12<01:44,  2.58it/s]                                                 {'loss': 0.2769, 'learning_rate': 3.506493506493507e-05, 'epoch': 6.49}
+ 65%|██████▍   | 500/770 [03:12<01:44,  2.58it/s][INFO|trainer_sparse.py:1991] 2026-12-28 05:23:23,843 >> Saving model checkpoint to /home/huisun/sparseadapter/runs/gpu_full/ckpt/checkpoint-500
+[INFO|configuration_utils.py:364] 2026-12-28 05:23:23,843 >> Configuration saved in /home/huisun/sparseadapter/runs/gpu_full/ckpt/checkpoint-500/config.json
+[INFO|modeling_utils.py:898] 2026-12-28 05:23:24,605 >> Model weights saved in /home/huisun/sparseadapter/runs/gpu_full/ckpt/checkpoint-500/pytorch_model.bin
+[INFO|tokenization_utils_base.py:1948] 2026-12-28 05:23:24,606 >> tokenizer config file saved in /home/huisun/sparseadapter/runs/gpu_full/ckpt/checkpoint-500/tokenizer_config.json
+[INFO|tokenization_utils_base.py:1954] 2026-12-28 05:23:24,606 >> Special tokens file saved in /home/huisun/sparseadapter/runs/gpu_full/ckpt/checkpoint-500/special_tokens_map.json
+ 65%|██████▌   | 501/770 [03:13<03:01,  1.48it/s] 65%|██████▌   | 502/770 [03:13<02:37,  1.70it/s] 65%|██████▌   | 503/770 [03:14<02:21,  1.88it/s] 65%|██████▌   | 504/770 [03:14<02:09,  2.05it/s] 66%|██████▌   | 505/770 [03:14<02:00,  2.19it/s] 66%|██████▌   | 506/770 [03:15<01:54,  2.30it/s] 66%|██████▌   | 507/770 [03:15<01:50,  2.38it/s] 66%|██████▌   | 508/770 [03:16<01:48,  2.43it/s] 66%|██████▌   | 509/770 [03:16<01:45,  2.47it/s] 66%|██████▌   | 510/770 [03:16<01:43,  2.50it/s]                                                 {'loss': 0.3378, 'learning_rate': 3.376623376623377e-05, 'epoch': 6.62}
+ 66%|██████▌   | 510/770 [03:16<01:43,  2.50it/s] 66%|██████▋   | 511/770 [03:17<01:42,  2.53it/s] 66%|██████▋   | 512/770 [03:17<01:41,  2.55it/s] 67%|██████▋   | 513/770 [03:18<01:40,  2.56it/s] 67%|██████▋   | 514/770 [03:18<01:39,  2.56it/s] 67%|██████▋   | 515/770 [03:18<01:39,  2.57it/s] 67%|██████▋   | 516/770 [03:19<01:39,  2.56it/s] 67%|██████▋   | 517/770 [03:19<01:38,  2.57it/s] 67%|██████▋   | 518/770 [03:20<01:38,  2.57it/s] 67%|██████▋   | 519/770 [03:20<01:37,  2.57it/s] 68%|██████▊   | 520/770 [03:20<01:37,  2.57it/s]                                                 {'loss': 0.2738, 'learning_rate': 3.246753246753247e-05, 'epoch': 6.75}
+ 68%|██████▊   | 520/770 [03:20<01:37,  2.57it/s] 68%|██████▊   | 521/770 [03:21<01:36,  2.58it/s] 68%|██████▊   | 522/770 [03:21<01:36,  2.58it/s] 68%|██████▊   | 523/770 [03:21<01:35,  2.57it/s] 68%|██████▊   | 524/770 [03:22<01:35,  2.57it/s] 68%|██████▊   | 525/770 [03:22<01:35,  2.58it/s] 68%|██████▊   | 526/770 [03:23<01:34,  2.58it/s] 68%|██████▊   | 527/770 [03:23<01:34,  2.57it/s] 69%|██████▊   | 528/770 [03:23<01:34,  2.57it/s] 69%|██████▊   | 529/770 [03:24<01:33,  2.58it/s] 69%|██████▉   | 530/770 [03:24<01:33,  2.57it/s]                                                 {'loss': 0.2935, 'learning_rate': 3.1168831168831166e-05, 'epoch': 6.88}
+ 69%|██████▉   | 530/770 [03:24<01:33,  2.57it/s] 69%|██████▉   | 531/770 [03:25<01:32,  2.57it/s] 69%|██████▉   | 532/770 [03:25<01:32,  2.57it/s] 69%|██████▉   | 533/770 [03:25<01:32,  2.57it/s] 69%|██████▉   | 534/770 [03:26<01:32,  2.56it/s] 69%|██████▉   | 535/770 [03:26<01:31,  2.56it/s] 70%|██████▉   | 536/770 [03:27<01:31,  2.57it/s] 70%|██████▉   | 537/770 [03:27<01:30,  2.57it/s] 70%|██████▉   | 538/770 [03:27<01:30,  2.57it/s] 70%|███████   | 539/770 [03:27<01:14,  3.11it/s] 70%|███████   | 540/770 [03:28<01:18,  2.93it/s]                                                 {'loss': 0.2841, 'learning_rate': 2.9870129870129872e-05, 'epoch': 7.01}
+ 70%|███████   | 540/770 [03:28<01:18,  2.93it/s] 70%|███████   | 541/770 [03:28<01:21,  2.81it/s] 70%|███████   | 542/770 [03:29<01:23,  2.73it/s] 71%|███████   | 543/770 [03:29<01:24,  2.68it/s] 71%|███████   | 544/770 [03:29<01:25,  2.64it/s] 71%|███████   | 545/770 [03:30<01:26,  2.62it/s] 71%|███████   | 546/770 [03:30<01:25,  2.61it/s] 71%|███████   | 547/770 [03:31<01:26,  2.59it/s] 71%|███████   | 548/770 [03:31<01:26,  2.58it/s] 71%|███████▏  | 549/770 [03:31<01:25,  2.57it/s] 71%|███████▏  | 550/770 [03:32<01:25,  2.57it/s]                                                 {'loss': 0.3084, 'learning_rate': 2.857142857142857e-05, 'epoch': 7.14}
+ 71%|███████▏  | 550/770 [03:32<01:25,  2.57it/s] 72%|███████▏  | 551/770 [03:32<01:25,  2.57it/s] 72%|███████▏  | 552/770 [03:33<01:24,  2.56it/s] 72%|███████▏  | 553/770 [03:33<01:24,  2.57it/s] 72%|███████▏  | 554/770 [03:33<01:24,  2.57it/s] 72%|███████▏  | 555/770 [03:34<01:23,  2.56it/s] 72%|███████▏  | 556/770 [03:34<01:23,  2.56it/s] 72%|███████▏  | 557/770 [03:35<01:22,  2.57it/s] 72%|███████▏  | 558/770 [03:35<01:22,  2.57it/s] 73%|███████▎  | 559/770 [03:35<01:22,  2.57it/s] 73%|███████▎  | 560/770 [03:36<01:21,  2.57it/s]                                                 {'loss': 0.3064, 'learning_rate': 2.7272727272727273e-05, 'epoch': 7.27}
+ 73%|███████▎  | 560/770 [03:36<01:21,  2.57it/s] 73%|███████▎  | 561/770 [03:36<01:21,  2.57it/s] 73%|███████▎  | 562/770 [03:36<01:20,  2.57it/s] 73%|███████▎  | 563/770 [03:37<01:20,  2.56it/s] 73%|███████▎  | 564/770 [03:37<01:20,  2.56it/s] 73%|███████▎  | 565/770 [03:38<01:20,  2.56it/s] 74%|███████▎  | 566/770 [03:38<01:19,  2.55it/s] 74%|███████▎  | 567/770 [03:38<01:19,  2.55it/s] 74%|███████▍  | 568/770 [03:39<01:19,  2.55it/s] 74%|███████▍  | 569/770 [03:39<01:18,  2.56it/s] 74%|███████▍  | 570/770 [03:40<01:18,  2.56it/s]                                                 {'loss': 0.2544, 'learning_rate': 2.5974025974025972e-05, 'epoch': 7.4}
+ 74%|███████▍  | 570/770 [03:40<01:18,  2.56it/s] 74%|███████▍  | 571/770 [03:40<01:17,  2.57it/s] 74%|███████▍  | 572/770 [03:40<01:17,  2.57it/s] 74%|███████▍  | 573/770 [03:41<01:16,  2.57it/s] 75%|███████▍  | 574/770 [03:41<01:16,  2.56it/s] 75%|███████▍  | 575/770 [03:42<01:16,  2.56it/s] 75%|███████▍  | 576/770 [03:42<01:15,  2.56it/s] 75%|███████▍  | 577/770 [03:42<01:15,  2.56it/s] 75%|███████▌  | 578/770 [03:43<01:14,  2.56it/s] 75%|███████▌  | 579/770 [03:43<01:14,  2.56it/s] 75%|███████▌  | 580/770 [03:43<01:14,  2.57it/s]                                                 {'loss': 0.2831, 'learning_rate': 2.4675324675324678e-05, 'epoch': 7.53}
+ 75%|███████▌  | 580/770 [03:43<01:14,  2.57it/s] 75%|███████▌  | 581/770 [03:44<01:13,  2.57it/s] 76%|███████▌  | 582/770 [03:44<01:13,  2.57it/s] 76%|███████▌  | 583/770 [03:45<01:12,  2.57it/s] 76%|███████▌  | 584/770 [03:45<01:12,  2.56it/s] 76%|███████▌  | 585/770 [03:45<01:12,  2.57it/s] 76%|███████▌  | 586/770 [03:46<01:12,  2.56it/s] 76%|███████▌  | 587/770 [03:46<01:11,  2.56it/s] 76%|███████▋  | 588/770 [03:47<01:10,  2.56it/s] 76%|███████▋  | 589/770 [03:47<01:10,  2.56it/s] 77%|███████▋  | 590/770 [03:47<01:10,  2.56it/s]                                                 {'loss': 0.2749, 'learning_rate': 2.3376623376623376e-05, 'epoch': 7.66}
+ 77%|███████▋  | 590/770 [03:47<01:10,  2.56it/s] 77%|███████▋  | 591/770 [03:48<01:10,  2.56it/s] 77%|███████▋  | 592/770 [03:48<01:09,  2.56it/s] 77%|███████▋  | 593/770 [03:49<01:09,  2.56it/s] 77%|███████▋  | 594/770 [03:49<01:08,  2.56it/s] 77%|███████▋  | 595/770 [03:49<01:08,  2.56it/s] 77%|███████▋  | 596/770 [03:50<01:07,  2.56it/s] 78%|███████▊  | 597/770 [03:50<01:07,  2.57it/s] 78%|███████▊  | 598/770 [03:51<01:07,  2.56it/s] 78%|███████▊  | 599/770 [03:51<01:06,  2.57it/s] 78%|███████▊  | 600/770 [03:51<01:06,  2.57it/s]                                                 {'loss': 0.2968, 'learning_rate': 2.207792207792208e-05, 'epoch': 7.79}
+ 78%|███████▊  | 600/770 [03:51<01:06,  2.57it/s] 78%|███████▊  | 601/770 [03:52<01:05,  2.57it/s] 78%|███████▊  | 602/770 [03:52<01:05,  2.56it/s] 78%|███████▊  | 603/770 [03:52<01:05,  2.57it/s] 78%|███████▊  | 604/770 [03:53<01:04,  2.57it/s] 79%|███████▊  | 605/770 [03:53<01:04,  2.56it/s] 79%|███████▊  | 606/770 [03:54<01:03,  2.56it/s] 79%|███████▉  | 607/770 [03:54<01:03,  2.56it/s] 79%|███████▉  | 608/770 [03:54<01:03,  2.56it/s] 79%|███████▉  | 609/770 [03:55<01:02,  2.57it/s] 79%|███████▉  | 610/770 [03:55<01:02,  2.57it/s]                                                 {'loss': 0.2547, 'learning_rate': 2.077922077922078e-05, 'epoch': 7.92}
+ 79%|███████▉  | 610/770 [03:55<01:02,  2.57it/s] 79%|███████▉  | 611/770 [03:56<01:01,  2.57it/s] 79%|███████▉  | 612/770 [03:56<01:01,  2.56it/s] 80%|███████▉  | 613/770 [03:56<01:01,  2.56it/s] 80%|███████▉  | 614/770 [03:57<01:00,  2.56it/s] 80%|███████▉  | 615/770 [03:57<01:00,  2.57it/s] 80%|████████  | 616/770 [03:57<00:49,  3.11it/s] 80%|████████  | 617/770 [03:58<00:52,  2.93it/s] 80%|████████  | 618/770 [03:58<00:53,  2.82it/s] 80%|████████  | 619/770 [03:58<00:55,  2.74it/s] 81%|████████  | 620/770 [03:59<00:55,  2.68it/s]                                                 {'loss': 0.2543, 'learning_rate': 1.9480519480519483e-05, 'epoch': 8.05}
+ 81%|████████  | 620/770 [03:59<00:55,  2.68it/s] 81%|████████  | 621/770 [03:59<00:56,  2.65it/s] 81%|████████  | 622/770 [04:00<00:56,  2.63it/s] 81%|████████  | 623/770 [04:00<00:56,  2.60it/s] 81%|████████  | 624/770 [04:00<00:56,  2.59it/s] 81%|████████  | 625/770 [04:01<00:56,  2.59it/s] 81%|████████▏ | 626/770 [04:01<00:55,  2.59it/s] 81%|████████▏ | 627/770 [04:02<00:55,  2.58it/s] 82%|████████▏ | 628/770 [04:02<00:55,  2.56it/s] 82%|████████▏ | 629/770 [04:02<00:54,  2.57it/s] 82%|████████▏ | 630/770 [04:03<00:54,  2.57it/s]                                                 {'loss': 0.3204, 'learning_rate': 1.8181818181818182e-05, 'epoch': 8.18}
+ 82%|████████▏ | 630/770 [04:03<00:54,  2.57it/s] 82%|████████▏ | 631/770 [04:03<00:54,  2.57it/s] 82%|████████▏ | 632/770 [04:04<00:53,  2.57it/s] 82%|████████▏ | 633/770 [04:04<00:53,  2.57it/s] 82%|████████▏ | 634/770 [04:04<00:52,  2.57it/s] 82%|████████▏ | 635/770 [04:05<00:52,  2.57it/s] 83%|████████▎ | 636/770 [04:05<00:51,  2.58it/s] 83%|████████▎ | 637/770 [04:05<00:51,  2.58it/s] 83%|████████▎ | 638/770 [04:06<00:51,  2.58it/s] 83%|████████▎ | 639/770 [04:06<00:50,  2.58it/s] 83%|████████▎ | 640/770 [04:07<00:50,  2.58it/s]                                                 {'loss': 0.3092, 'learning_rate': 1.6883116883116884e-05, 'epoch': 8.31}
+ 83%|████████▎ | 640/770 [04:07<00:50,  2.58it/s] 83%|████████▎ | 641/770 [04:07<00:50,  2.57it/s] 83%|████████▎ | 642/770 [04:07<00:49,  2.57it/s] 84%|████████▎ | 643/770 [04:08<00:49,  2.57it/s] 84%|████████▎ | 644/770 [04:08<00:49,  2.57it/s] 84%|████████▍ | 645/770 [04:09<00:48,  2.57it/s] 84%|████████▍ | 646/770 [04:09<00:48,  2.57it/s] 84%|████████▍ | 647/770 [04:09<00:47,  2.57it/s] 84%|████████▍ | 648/770 [04:10<00:47,  2.57it/s] 84%|████████▍ | 649/770 [04:10<00:47,  2.57it/s] 84%|████████▍ | 650/770 [04:11<00:46,  2.57it/s]                                                 {'loss': 0.2492, 'learning_rate': 1.5584415584415583e-05, 'epoch': 8.44}
+ 84%|████████▍ | 650/770 [04:11<00:46,  2.57it/s] 85%|████████▍ | 651/770 [04:11<00:46,  2.57it/s] 85%|████████▍ | 652/770 [04:11<00:45,  2.57it/s] 85%|████████▍ | 653/770 [04:12<00:45,  2.57it/s] 85%|████████▍ | 654/770 [04:12<00:44,  2.58it/s] 85%|████████▌ | 655/770 [04:12<00:44,  2.57it/s] 85%|████████▌ | 656/770 [04:13<00:44,  2.57it/s] 85%|████████▌ | 657/770 [04:13<00:43,  2.57it/s] 85%|████████▌ | 658/770 [04:14<00:43,  2.57it/s] 86%|████████▌ | 659/770 [04:14<00:43,  2.57it/s] 86%|████████▌ | 660/770 [04:14<00:42,  2.57it/s]                                                 {'loss': 0.2798, 'learning_rate': 1.4285714285714285e-05, 'epoch': 8.57}
+ 86%|████████▌ | 660/770 [04:14<00:42,  2.57it/s] 86%|████████▌ | 661/770 [04:15<00:42,  2.57it/s] 86%|████████▌ | 662/770 [04:15<00:42,  2.57it/s] 86%|████████▌ | 663/770 [04:16<00:41,  2.57it/s] 86%|████████▌ | 664/770 [04:16<00:41,  2.57it/s] 86%|████████▋ | 665/770 [04:16<00:40,  2.57it/s] 86%|████████▋ | 666/770 [04:17<00:40,  2.58it/s] 87%|████████▋ | 667/770 [04:17<00:40,  2.57it/s] 87%|████████▋ | 668/770 [04:18<00:39,  2.57it/s] 87%|████████▋ | 669/770 [04:18<00:39,  2.57it/s] 87%|████████▋ | 670/770 [04:18<00:38,  2.58it/s]                                                 {'loss': 0.2598, 'learning_rate': 1.2987012987012986e-05, 'epoch': 8.7}
+ 87%|████████▋ | 670/770 [04:18<00:38,  2.58it/s] 87%|████████▋ | 671/770 [04:19<00:38,  2.58it/s] 87%|████████▋ | 672/770 [04:19<00:37,  2.59it/s] 87%|████████▋ | 673/770 [04:19<00:37,  2.59it/s] 88%|████████▊ | 674/770 [04:20<00:37,  2.59it/s] 88%|████████▊ | 675/770 [04:20<00:36,  2.59it/s] 88%|████████▊ | 676/770 [04:21<00:36,  2.58it/s] 88%|████████▊ | 677/770 [04:21<00:36,  2.58it/s] 88%|████████▊ | 678/770 [04:21<00:35,  2.58it/s] 88%|████████▊ | 679/770 [04:22<00:35,  2.59it/s] 88%|████████▊ | 680/770 [04:22<00:34,  2.58it/s]                                                 {'loss': 0.2921, 'learning_rate': 1.1688311688311688e-05, 'epoch': 8.83}
+ 88%|████████▊ | 680/770 [04:22<00:34,  2.58it/s] 88%|████████▊ | 681/770 [04:23<00:34,  2.58it/s] 89%|████████▊ | 682/770 [04:23<00:33,  2.59it/s] 89%|████████▊ | 683/770 [04:23<00:33,  2.58it/s] 89%|████████▉ | 684/770 [04:24<00:33,  2.57it/s] 89%|████████▉ | 685/770 [04:24<00:33,  2.57it/s] 89%|████████▉ | 686/770 [04:24<00:32,  2.57it/s] 89%|████████▉ | 687/770 [04:25<00:32,  2.57it/s] 89%|████████▉ | 688/770 [04:25<00:31,  2.58it/s] 89%|████████▉ | 689/770 [04:26<00:31,  2.58it/s] 90%|████████▉ | 690/770 [04:26<00:30,  2.58it/s]                                                 {'loss': 0.2451, 'learning_rate': 1.038961038961039e-05, 'epoch': 8.96}
+ 90%|████████▉ | 690/770 [04:26<00:30,  2.58it/s] 90%|████████▉ | 691/770 [04:26<00:30,  2.58it/s] 90%|████████▉ | 692/770 [04:27<00:30,  2.58it/s] 90%|█████████ | 693/770 [04:27<00:24,  3.12it/s] 90%|█████████ | 694/770 [04:27<00:25,  2.95it/s] 90%|█████████ | 695/770 [04:28<00:26,  2.83it/s] 90%|█████████ | 696/770 [04:28<00:26,  2.74it/s] 91%|█████████ | 697/770 [04:29<00:27,  2.69it/s] 91%|█████████ | 698/770 [04:29<00:27,  2.65it/s] 91%|█████████ | 699/770 [04:29<00:27,  2.63it/s] 91%|█████████ | 700/770 [04:30<00:26,  2.60it/s]                                                 {'loss': 0.2527, 'learning_rate': 9.090909090909091e-06, 'epoch': 9.09}
+ 91%|█████████ | 700/770 [04:30<00:26,  2.60it/s] 91%|█████████ | 701/770 [04:30<00:26,  2.60it/s] 91%|█████████ | 702/770 [04:30<00:26,  2.60it/s] 91%|█████████▏| 703/770 [04:31<00:25,  2.59it/s] 91%|█████████▏| 704/770 [04:31<00:25,  2.59it/s] 92%|█████████▏| 705/770 [04:32<00:25,  2.59it/s] 92%|█████████▏| 706/770 [04:32<00:24,  2.58it/s] 92%|█████████▏| 707/770 [04:32<00:24,  2.58it/s] 92%|█████████▏| 708/770 [04:33<00:24,  2.58it/s] 92%|█████████▏| 709/770 [04:33<00:23,  2.58it/s] 92%|█████████▏| 710/770 [04:34<00:23,  2.58it/s]                                                 {'loss': 0.2406, 'learning_rate': 7.792207792207792e-06, 'epoch': 9.22}
+ 92%|█████████▏| 710/770 [04:34<00:23,  2.58it/s] 92%|█████████▏| 711/770 [04:34<00:22,  2.58it/s] 92%|█████████▏| 712/770 [04:34<00:22,  2.57it/s] 93%|█████████▎| 713/770 [04:35<00:22,  2.57it/s] 93%|█████████▎| 714/770 [04:35<00:21,  2.58it/s] 93%|█████████▎| 715/770 [04:36<00:21,  2.58it/s] 93%|█████████▎| 716/770 [04:36<00:20,  2.58it/s] 93%|█████████▎| 717/770 [04:36<00:20,  2.58it/s] 93%|█████████▎| 718/770 [04:37<00:20,  2.58it/s] 93%|█████████▎| 719/770 [04:37<00:19,  2.59it/s] 94%|█████████▎| 720/770 [04:37<00:19,  2.58it/s]                                                 {'loss': 0.2531, 'learning_rate': 6.493506493506493e-06, 'epoch': 9.35}
+ 94%|█████████▎| 720/770 [04:37<00:19,  2.58it/s] 94%|█████████▎| 721/770 [04:38<00:18,  2.58it/s] 94%|█████████▍| 722/770 [04:38<00:18,  2.58it/s] 94%|█████████▍| 723/770 [04:39<00:18,  2.58it/s] 94%|█████████▍| 724/770 [04:39<00:17,  2.58it/s] 94%|█████████▍| 725/770 [04:39<00:17,  2.58it/s] 94%|█████████▍| 726/770 [04:40<00:17,  2.58it/s] 94%|█████████▍| 727/770 [04:40<00:16,  2.58it/s] 95%|█████████▍| 728/770 [04:41<00:16,  2.58it/s] 95%|█████████▍| 729/770 [04:41<00:15,  2.58it/s] 95%|█████████▍| 730/770 [04:41<00:15,  2.58it/s]                                                 {'loss': 0.2555, 'learning_rate': 5.194805194805195e-06, 'epoch': 9.48}
+ 95%|█████████▍| 730/770 [04:41<00:15,  2.58it/s] 95%|█████████▍| 731/770 [04:42<00:15,  2.58it/s] 95%|█████████▌| 732/770 [04:42<00:14,  2.58it/s] 95%|█████████▌| 733/770 [04:42<00:14,  2.58it/s] 95%|█████████▌| 734/770 [04:43<00:13,  2.58it/s] 95%|█████████▌| 735/770 [04:43<00:13,  2.58it/s] 96%|█████████▌| 736/770 [04:44<00:13,  2.58it/s] 96%|█████████▌| 737/770 [04:44<00:12,  2.58it/s] 96%|█████████▌| 738/770 [04:44<00:12,  2.58it/s] 96%|█████████▌| 739/770 [04:45<00:12,  2.58it/s] 96%|█████████▌| 740/770 [04:45<00:11,  2.58it/s]                                                 {'loss': 0.2521, 'learning_rate': 3.896103896103896e-06, 'epoch': 9.61}
+ 96%|█████████▌| 740/770 [04:45<00:11,  2.58it/s] 96%|█████████▌| 741/770 [04:46<00:11,  2.58it/s] 96%|█████████▋| 742/770 [04:46<00:10,  2.58it/s] 96%|█████████▋| 743/770 [04:46<00:10,  2.58it/s] 97%|█████████▋| 744/770 [04:47<00:10,  2.58it/s] 97%|█████████▋| 745/770 [04:47<00:09,  2.58it/s] 97%|█████████▋| 746/770 [04:48<00:09,  2.57it/s] 97%|█████████▋| 747/770 [04:48<00:08,  2.57it/s] 97%|█████████▋| 748/770 [04:48<00:08,  2.57it/s] 97%|█████████▋| 749/770 [04:49<00:08,  2.57it/s] 97%|█████████▋| 750/770 [04:49<00:07,  2.57it/s]                                                 {'loss': 0.2286, 'learning_rate': 2.5974025974025976e-06, 'epoch': 9.74}
+ 97%|█████████▋| 750/770 [04:49<00:07,  2.57it/s] 98%|█████████▊| 751/770 [04:49<00:07,  2.57it/s] 98%|█████████▊| 752/770 [04:50<00:06,  2.58it/s] 98%|█████████▊| 753/770 [04:50<00:06,  2.59it/s] 98%|█████████▊| 754/770 [04:51<00:06,  2.58it/s] 98%|█████████▊| 755/770 [04:51<00:05,  2.58it/s] 98%|█████████▊| 756/770 [04:51<00:05,  2.58it/s] 98%|█████████▊| 757/770 [04:52<00:05,  2.58it/s] 98%|█████████▊| 758/770 [04:52<00:04,  2.58it/s] 99%|█████████▊| 759/770 [04:53<00:04,  2.59it/s] 99%|█████████▊| 760/770 [04:53<00:03,  2.58it/s]                                                 {'loss': 0.2443, 'learning_rate': 1.2987012987012988e-06, 'epoch': 9.87}
+ 99%|█████████▊| 760/770 [04:53<00:03,  2.58it/s] 99%|█████████▉| 761/770 [04:53<00:03,  2.58it/s] 99%|█████████▉| 762/770 [04:54<00:03,  2.58it/s] 99%|█████████▉| 763/770 [04:54<00:02,  2.58it/s] 99%|█████████▉| 764/770 [04:55<00:02,  2.58it/s] 99%|█████████▉| 765/770 [04:55<00:01,  2.58it/s] 99%|█████████▉| 766/770 [04:55<00:01,  2.58it/s]100%|█████████▉| 767/770 [04:56<00:01,  2.59it/s]100%|█████████▉| 768/770 [04:56<00:00,  2.57it/s]100%|█████████▉| 769/770 [04:56<00:00,  2.57it/s]100%|██████████| 770/770 [04:57<00:00,  3.10it/s]                                                 {'loss': 0.3131, 'learning_rate': 0.0, 'epoch': 10.0}
+100%|██████████| 770/770 [04:57<00:00,  3.10it/s][INFO|trainer_sparse.py:1440] 2026-12-28 05:25:08,873 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+                                                 {'train_runtime': 297.1321, 'train_samples_per_second': 123.447, 'train_steps_per_second': 2.591, 'train_loss': 0.35937521674416284, 'epoch': 10.0}
+100%|██████████| 770/770 [04:57<00:00,  3.10it/s]100%|██████████| 770/770 [04:57<00:00,  2.59it/s]
+[INFO|trainer_sparse.py:1991] 2026-12-28 05:25:08,874 >> Saving model checkpoint to /home/huisun/sparseadapter/runs/gpu_full/ckpt
+[INFO|configuration_utils.py:364] 2026-12-28 05:25:08,875 >> Configuration saved in /home/huisun/sparseadapter/runs/gpu_full/ckpt/config.json
+[INFO|modeling_utils.py:898] 2026-12-28 05:25:09,628 >> Model weights saved in /home/huisun/sparseadapter/runs/gpu_full/ckpt/pytorch_model.bin
+[INFO|tokenization_utils_base.py:1948] 2026-12-28 05:25:09,628 >> tokenizer config file saved in /home/huisun/sparseadapter/runs/gpu_full/ckpt/tokenizer_config.json
+[INFO|tokenization_utils_base.py:1954] 2026-12-28 05:25:09,629 >> Special tokens file saved in /home/huisun/sparseadapter/runs/gpu_full/ckpt/special_tokens_map.json
+***** train metrics *****
+  epoch                    =       10.0
+  train_loss               =     0.3594
+  train_runtime            = 0:04:57.13
+  train_samples            =       3668
+  train_samples_per_second =    123.447
+  train_steps_per_second   =      2.591
+12/28/2026 05:25:09 - INFO - __main__ -   *** Evaluate ***
+[INFO|trainer_sparse.py:527] 2026-12-28 05:25:09,737 >> The following columns in the evaluation set  don't have a corresponding argument in `PETLEncModel.forward` and have been ignored: sentence2, idx, sentence1.
+[INFO|trainer_sparse.py:2239] 2026-12-28 05:25:09,742 >> ***** Running Evaluation *****
+[INFO|trainer_sparse.py:2241] 2026-12-28 05:25:09,743 >>   Num examples = 408
+[INFO|trainer_sparse.py:2244] 2026-12-28 05:25:09,743 >>   Batch size = 48
+  0%|          | 0/9 [00:00<?, ?it/s] 22%|██▏       | 2/9 [00:00<00:00, 11.18it/s] 44%|████▍     | 4/9 [00:00<00:00,  7.04it/s] 56%|█████▌    | 5/9 [00:00<00:00,  6.48it/s] 67%|██████▋   | 6/9 [00:00<00:00,  6.05it/s] 78%|███████▊  | 7/9 [00:01<00:00,  5.88it/s] 89%|████████▉ | 8/9 [00:01<00:00,  5.79it/s]100%|██████████| 9/9 [00:01<00:00,  6.57it/s]
+***** eval metrics *****
+  epoch                   =       10.0
+  eval_accuracy           =     0.8775
+  eval_combined_score     =     0.8946
+  eval_f1                 =     0.9117
+  eval_loss               =     0.3175
+  eval_runtime            = 0:00:01.54
+  eval_samples            =        408
+  eval_samples_per_second =    263.626
+  eval_steps_per_second   =      5.815
