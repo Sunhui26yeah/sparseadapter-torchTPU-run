@@ -1,0 +1,16 @@
+{
+ "attempt": 1,
+ "type": "smoke",
+ "sha": "40b2b2725eaff8e7c02dbb5037caac8b1675a1d2",
+ "branch": "attempt-1",
+ "pr": 8,
+ "start_utc": "2026-12-28T05:20:14Z",
+ "end_utc": "2026-12-28T05:20:21Z",
+ "exit_code": 1,
+ "wall_time_s": 7,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "ModuleNotFoundError: No module named 'six'",
+ "fixes_issue": null,
+ "opened_issue": 11
+}
