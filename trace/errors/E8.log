@@ -1,0 +1,35 @@
+==== occurrence 1 at 2026-12-28T05:20:59Z (tpu)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798435216.761469    3841 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/libtpu/libtpu.so
+I0000 00:00:1798435217.956123    3841 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798435217.957585    3841 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/huisun/sparseadapter/repo/examples/pytorch/text-classification/./run_glue_sparse.py", line 34, in <module>
+    from transformers import (
+  File "/home/huisun/sparseadapter/repo/src/transformers/__init__.py", line 3026, in __getattr__
+    return super().__getattr__(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/repo/src/transformers/file_utils.py", line 1890, in __getattr__
+    value = getattr(module, name)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/repo/src/transformers/file_utils.py", line 1889, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/repo/src/transformers/models/auto/__init__.py", line 216, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/repo/src/transformers/models/auto/tokenization_auto.py", line 46, in <module>
+    from ..flaubert.tokenization_flaubert import FlaubertTokenizer
+  File "/home/huisun/sparseadapter/repo/src/transformers/models/flaubert/tokenization_flaubert.py", line 20, in <module>
+    import six
+ModuleNotFoundError: No module named 'six'
+
