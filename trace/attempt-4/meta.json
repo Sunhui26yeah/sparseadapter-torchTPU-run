@@ -1,0 +1,59 @@
+{
+ "attempt": 4,
+ "type": "smoke",
+ "sha": "68b8eb79e007c060d89a1f1847a7f6156056857c",
+ "branch": "attempt-4",
+ "pr": 27,
+ "start_utc": "2026-12-28T05:27:23Z",
+ "end_utc": "2026-12-28T05:27:56Z",
+ "exit_code": 0,
+ "wall_time_s": 33,
+ "consistency": {
+  "dev accuracy (%)": {
+   "tpu": 68.38235294117648,
+   "gpu": 68.38235294117648,
+   "difference": 0.0,
+   "threshold": "abs <= 6.0 points",
+   "pass": true
+  },
+  "mean training loss": {
+   "tpu": 0.6235897223154704,
+   "gpu": 0.6237772623697917,
+   "difference": -0.00030065227707853914,
+   "threshold": "relative <= 15%",
+   "pass": true
+  },
+  "fraction of weights kept": {
+   "tpu": 0.25,
+   "gpu": 0.25,
+   "difference": 0.0,
+   "threshold": "abs <= 0.01",
+   "pass": true
+  },
+  "mask agreement": {
+   "tpu": 0.9414812723795573,
+   "gpu": 1.0,
+   "difference": -0.058518727620442745,
+   "threshold": ">= 0.95",
+   "pass": false
+  },
+  "dev F1 (%)": {
+   "tpu": 81.22270742358079,
+   "gpu": 81.22270742358079,
+   "difference": 0.0,
+   "threshold": "reported only",
+   "pass": null
+  },
+  "dev loss": {
+   "tpu": 0.5923593640327454,
+   "gpu": 0.5827628970146179,
+   "difference": 0.009596467018127441,
+   "threshold": "reported only",
+   "pass": null
+  }
+ },
+ "consistent": false,
+ "error_first_line": "mask agreement with the GPU 0.9415 < 0.95 (reduced matmul precision)",
+ "fixes_issue": "#25",
+ "opened_issue": 33
+}

@@ -1,13 +1,37 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+import contextlib
 import copy
 import types
 from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Tuple, Union
 from torch import autocast
+from torch.overrides import TorchFunctionMode
 from petl.petl_factory import Adapter_Layer
 import numpy as np
 import math
+
+class _Float32LayerNormSoftmax(TorchFunctionMode):
+    """Casts float16 inputs of layer_norm and softmax to float32, as the CUDA autocast policy does."""
+
+    PROMOTED = (F.layer_norm, torch.layer_norm, F.softmax, torch.softmax, torch.Tensor.softmax)
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        if func in self.PROMOTED:
+            args = [a.float() if isinstance(a, torch.Tensor) and a.dtype == torch.float16 else a for a in args]
+        return func(*args, **(kwargs or {}))
+
+
+@contextlib.contextmanager
+def _fp16_autocast(device_type):
+    """float16 autocast with the CUDA op policy; the TPU policy leaves layer_norm and softmax in float16."""
+    with autocast(device_type, dtype=torch.float16):
+        if device_type == "tpu":
+            with _Float32LayerNormSoftmax():
+                yield
+        else:
+            yield
+
 
 def _kth_smallest(x, k):
     """Value of the k-th smallest element; computed on the CPU on the TPU backend, which has no kthvalue kernel."""
@@ -151,7 +175,7 @@ class SNIP(Pruner):
         # compute gradient
         for batch_idx, inputs in enumerate(dataloader):
             inputs = self._prepare_inputs(inputs)
-            with autocast(self.device.type, dtype=torch.float16):
+            with _fp16_autocast(self.device.type):
                 loss = compute_loss(model, inputs)
                 loss = loss.mean()
             loss.backward()
@@ -240,7 +264,7 @@ class SynFlow(Pruner):
         input_ids = nextiter['input_ids']
         latent_dim = model.module.base_model.n_embd # roberta model
         outputs = 0
-        with autocast(self.device.type, dtype=torch.float16):
+        with _fp16_autocast(self.device.type):
             for name, module in model.module.named_modules():
                 if isinstance(module, Adapter_Layer):
                     inputs = torch.ones([1] + list(input_ids[0, :].shape) + [latent_dim]).to(device)
