@@ -1,0 +1,24 @@
+==== occurrence 1 at 2026-12-28T05:34:49Z (gpu)
+gpu_f16 rc=0
+[INFO|trainer_sparse.py:1227] 2026-12-28 05:30:27,941 >>   Instantaneous batch size per device = 48
+[INFO|trainer_sparse.py:1228] 2026-12-28 05:30:27,942 >>   Total train batch size (w. parallel, distributed & accumulation) = 48
+[INFO|trainer_sparse.py:1229] 2026-12-28 05:30:27,942 >>   Gradient Accumulation steps = 1
+[INFO|trainer_sparse.py:1230] 2026-12-28 05:30:27,942 >>   Total optimization steps = 770
+
+  0%|          | 0/770 [00:00<?, ?it/s]PROBE /home/huisun/sparseadapter/probe/gpu_f16.pt cuda:0 f16 {'frozen': '10c3f4ee9a395caa', 'adapters': '4fe7d020c26c586c', 'batches': '05678b00ce233e38', 'n': [48, 48, 48, 48, 48, 48, 32], 'keys': ['attention_mask', 'input_ids', 'labels']} zero scores 186983
+gpu_f16b rc=0
+[INFO|trainer_sparse.py:1227] 2026-12-28 05:30:48,440 >>   Instantaneous batch size per device = 48
+[INFO|trainer_sparse.py:1228] 2026-12-28 05:30:48,440 >>   Total train batch size (w. parallel, distributed & accumulation) = 48
+[INFO|trainer_sparse.py:1229] 2026-12-28 05:30:48,440 >>   Gradient Accumulation steps = 1
+[INFO|trainer_sparse.py:1230] 2026-12-28 05:30:48,440 >>   Total optimization steps = 770
+
+  0%|          | 0/770 [00:00<?, ?it/s]PROBE /home/huisun/sparseadapter/probe/gpu_f16b.pt cuda:0 f16 {'frozen': '10c3f4ee9a395caa', 'adapters': '4fe7d020c26c586c', 'batches': '05678b00ce233e38', 'n': [48, 48, 48, 48, 48, 48, 32], 'keys': ['attention_mask', 'input_ids', 'labels']} zero scores 186983
+gpu_f32 rc=1
+  File "/home/huisun/sparseadapter/venv/lib/python3.8/site-packages/huggingface_hub/utils/_errors.py", line 371, in [redacted]
+    raise HfHubHTTPError(str(e), response=response) from e
+huggingface_hub.utils._errors.HfHubHTTPError: 429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/glue/paths-info/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c (Request ID: Root=1-6b31f414-473aa6ce23c456380065a939;8f844b28-9ea8-4ebf-bc4d-c4768f061f1d)
+
+We had to rate limit your IP (35.199.5.41). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.
+probe/gpu_f16.pt
+probe/gpu_f16b.pt
+

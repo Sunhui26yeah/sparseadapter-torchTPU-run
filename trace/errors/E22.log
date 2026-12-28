@@ -1,0 +1,26 @@
+==== occurrence 1 at 2026-12-28T05:34:48Z (tpu)
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+tpu_f16 rc=1
+
+Remediation:
+When running multiple processes on a single TPU host, each process must be allocated a distinct device. Please set the TPU_VISIBLE_DEVICES environment variable for each process, e.g.:
+  Process 0: export TPU_VISIBLE_DEVICES=0
+  Process 1: export TPU_VISIBLE_DEVICES=1
+tpu_f16b rc=1
+
+Remediation:
+When running multiple processes on a single TPU host, each process must be allocated a distinct device. Please set the TPU_VISIBLE_DEVICES environment variable for each process, e.g.:
+  Process 0: export TPU_VISIBLE_DEVICES=0
+  Process 1: export TPU_VISIBLE_DEVICES=1
+tpu_f32 rc=1
+
+Remediation:
+When running multiple processes on a single TPU host, each process must be allocated a distinct device. Please set the TPU_VISIBLE_DEVICES environment variable for each process, e.g.:
+  Process 0: export TPU_VISIBLE_DEVICES=0
+  Process 1: export TPU_VISIBLE_DEVICES=1
+cpu_f32 rc=0
+PROBE /home/huisun/sparseadapter/probe/cpu_f32.pt cpu f32 {'frozen': '10c3f4ee9a395caa', 'adapters': '4fe7d020c26c586c', 'batches': '05678b00ce233e38', 'n': [48, 48, 48, 48, 48, 48, 32], 'keys': ['attention_mask', 'input_ids', 'labels']} zero scores 185856
+-rw-rw-r-- 1 huisun huisun 47216515 Dec 28 05:29 probe/cpu_f32.pt
+
