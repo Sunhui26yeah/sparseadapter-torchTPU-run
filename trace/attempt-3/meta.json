@@ -1,0 +1,16 @@
+{
+ "attempt": 3,
+ "type": "smoke",
+ "sha": "2d630dfad10fa4a8e315ed58254fbafe7eba2604",
+ "branch": "attempt-3",
+ "pr": 23,
+ "start_utc": "2026-12-28T05:25:20Z",
+ "end_utc": "2026-12-28T05:25:43Z",
+ "exit_code": 1,
+ "wall_time_s": 23,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "layer_norm under float16 autocast fails to compile (failed to inline functions in MLIR module)",
+ "fixes_issue": "#22",
+ "opened_issue": 25
+}
