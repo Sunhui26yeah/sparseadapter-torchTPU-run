@@ -1,0 +1,38 @@
+==== occurrence 1 at 2026-12-28T05:10:27Z (tpu)
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 8.236.203.21 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 8.236.203.21 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+t1v-n-5a2514ba-w-0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        97G  8.9G   88G  10% /
+               total        used        free      shared  buff/cache   available
+Mem:              47           0          45           0           0          45
+24
+Python 3.10.12
+/usr/bin/python3.11
+/usr/bin/python3.12
+cola
+probe1.py
+req_common.txt
+runs
+tpu_setup.sh
+venv_cola_tpu
+wandb_history.py
+/dev/vfio:
+0
+devices
+vfio
+python3.12:
+  Installed: 3.12.16-1+jammy1
+  Candidate: 3.12.16-1+jammy1
+2.3M	/home/huisun/.cache/huggingface
+0	/home/huisun/.cache/motd.legal-displayed
+938M	/home/huisun/.cache/pip
+12K	/home/huisun/.cache/wandb
+
