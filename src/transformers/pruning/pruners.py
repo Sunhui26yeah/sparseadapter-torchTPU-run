@@ -4,7 +4,7 @@ import torch.nn.functional as F
 import copy
 import types
 from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Tuple, Union
-from torch.cuda.amp import autocast
+from torch import autocast
 from petl.petl_factory import Adapter_Layer
 import numpy as np
 import math
@@ -144,7 +144,7 @@ class SNIP(Pruner):
         # compute gradient
         for batch_idx, inputs in enumerate(dataloader):
             inputs = self._prepare_inputs(inputs)
-            with autocast():
+            with autocast(self.device.type, dtype=torch.float16):
                 loss = compute_loss(model, inputs)
                 loss = loss.mean()
             loss.backward()
@@ -233,7 +233,7 @@ class SynFlow(Pruner):
         input_ids = nextiter['input_ids']
         latent_dim = model.module.base_model.n_embd # roberta model
         outputs = 0
-        with autocast():
+        with autocast(self.device.type, dtype=torch.float16):
             for name, module in model.module.named_modules():
                 if isinstance(module, Adapter_Layer):
                     inputs = torch.ones([1] + list(input_ids[0, :].shape) + [latent_dim]).to(device)
