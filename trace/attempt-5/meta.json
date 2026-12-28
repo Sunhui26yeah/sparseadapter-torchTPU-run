@@ -1,0 +1,59 @@
+{
+ "attempt": 5,
+ "type": "smoke",
+ "sha": "ece3850bac2964c459aaba1ee68df0f86f220e85",
+ "branch": "attempt-5",
+ "pr": 34,
+ "start_utc": "2026-12-28T05:36:38Z",
+ "end_utc": "2026-12-28T05:37:18Z",
+ "exit_code": 0,
+ "wall_time_s": 40,
+ "consistency": {
+  "dev accuracy (%)": {
+   "tpu": 68.38235294117648,
+   "gpu": 68.38235294117648,
+   "difference": 0.0,
+   "threshold": "abs <= 6.0 points",
+   "pass": true
+  },
+  "mean training loss": {
+   "tpu": 0.6215671459833781,
+   "gpu": 0.6237772623697917,
+   "difference": -0.0035431179040048555,
+   "threshold": "relative <= 15%",
+   "pass": true
+  },
+  "fraction of weights kept": {
+   "tpu": 0.25,
+   "gpu": 0.25,
+   "difference": 0.0,
+   "threshold": "abs <= 0.01",
+   "pass": true
+  },
+  "mask agreement": {
+   "tpu": 0.9509779612223307,
+   "gpu": 1.0,
+   "difference": -0.04902203877766931,
+   "threshold": ">= 0.95",
+   "pass": true
+  },
+  "dev F1 (%)": {
+   "tpu": 81.22270742358079,
+   "gpu": 81.22270742358079,
+   "difference": 0.0,
+   "threshold": "reported only",
+   "pass": null
+  },
+  "dev loss": {
+   "tpu": 0.5848848819732666,
+   "gpu": 0.5827628970146179,
+   "difference": 0.0021219849586486816,
+   "threshold": "reported only",
+   "pass": null
+  }
+ },
+ "consistent": true,
+ "error_first_line": null,
+ "fixes_issue": "#33",
+ "opened_issue": null
+}

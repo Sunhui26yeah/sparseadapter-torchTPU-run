@@ -11,23 +11,41 @@ from petl.petl_factory import Adapter_Layer
 import numpy as np
 import math
 
-class _Float32LayerNormSoftmax(TorchFunctionMode):
-    """Casts float16 inputs of layer_norm and softmax to float32, as the CUDA autocast policy does."""
+class _CudaAutocastSemantics(TorchFunctionMode):
+    """Reproduces the arithmetic of CUDA float16 autocast on the TPU.
 
-    PROMOTED = (F.layer_norm, torch.layer_norm, F.softmax, torch.softmax, torch.Tensor.softmax)
+    - layer_norm and softmax run in float32 (CUDA autocast policy).
+    - matmul and linear take float16 inputs, gelu and tanh keep their input dtype; float16 results are computed in
+      float32 and rounded once, as CUDA kernels do. The TPU would compute them in float16 throughout.
+    """
+
+    TO_FLOAT32 = (F.layer_norm, torch.layer_norm, F.softmax, torch.softmax, torch.Tensor.softmax)
+    TO_FLOAT16 = (torch.matmul, torch.Tensor.matmul, torch.Tensor.__matmul__, F.linear)
+    KEEP_DTYPE = (F.gelu, torch.tanh, torch.Tensor.tanh)
 
     def __torch_function__(self, func, types, args=(), kwargs=None):
-        if func in self.PROMOTED:
-            args = [a.float() if isinstance(a, torch.Tensor) and a.dtype == torch.float16 else a for a in args]
-        return func(*args, **(kwargs or {}))
+        kwargs = kwargs or {}
+
+        def cast(dtype_from, dtype_to):
+            f = lambda a: a.to(dtype_to) if isinstance(a, torch.Tensor) and a.dtype == dtype_from else a
+            return [f(a) for a in args], {k: f(v) for k, v in kwargs.items()}
+
+        if func in self.TO_FLOAT32:
+            args, kwargs = cast(torch.float16, torch.float32)
+        elif func in self.TO_FLOAT16 or (func in self.KEEP_DTYPE and args[0].dtype == torch.float16):
+            args, kwargs = cast(torch.float32, torch.float16)
+            args, kwargs = cast(torch.float16, torch.float32)
+            with autocast("tpu", enabled=False):
+                return func(*args, **kwargs).to(torch.float16)
+        return func(*args, **kwargs)
 
 
 @contextlib.contextmanager
 def _fp16_autocast(device_type):
-    """float16 autocast with the CUDA op policy; the TPU policy leaves layer_norm and softmax in float16."""
+    """float16 autocast with the op policy and rounding of CUDA."""
     with autocast(device_type, dtype=torch.float16):
         if device_type == "tpu":
-            with _Float32LayerNormSoftmax():
+            with _CudaAutocastSemantics():
                 yield
         else:
             yield

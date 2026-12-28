@@ -833,6 +833,8 @@ class TrainingArguments:
             ):
                 # TorchTPU backend (torch_tpu)
                 device = torch.device("tpu", device_ids[0])
+                # TorchTPU defaults to "medium" (bfloat16 inputs in float32 matmuls); CUDA defaults to "highest".
+                torch.set_float32_matmul_precision("highest")
             else:
                 device = torch.device("cpu")
 
