@@ -1,0 +1,43 @@
+==== occurrence 1 at 2026-12-28T05:37:28Z (tpu)
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+tpu_f16c rc=0
+PROBE /home/huisun/sparseadapter/probe/tpu_f16c.pt tpu:0 f16 {'frozen': '10c3f4ee9a395caa', 'adapters': '4fe7d020c26c586c', 'batches': '05678b00ce233e38', 'n': [48, 48, 48, 48, 48, 48, 32], 'keys': ['attention_mask', 'input_ids', 'labels']} zero scores 186877
+agree tpu_f16   tpu_f32   0.9487
+agree tpu_f16   tpu_f16h  0.9104
+agree tpu_f16   tpu_f16c  0.9435
+agree tpu_f16   tpu_f32h  0.9287
+agree tpu_f16   cpu_f32   0.9288
+agree tpu_f16   gpu_f16   0.9415
+agree tpu_f32   tpu_f16h  0.9128
+agree tpu_f32   tpu_f16c  0.9305
+agree tpu_f32   tpu_f32h  0.9416
+agree tpu_f32   cpu_f32   0.9417
+agree tpu_f32   gpu_f16   0.9243
+agree tpu_f16h  tpu_f16c  0.9287
+agree tpu_f16h  tpu_f32h  0.9203
+agree tpu_f16h  cpu_f32   0.9202
+agree tpu_f16h  gpu_f16   0.9113
+agree tpu_f16c  tpu_f32h  0.9480
+agree tpu_f16c  cpu_f32   0.9480
+agree tpu_f16c  gpu_f16   0.9510
+agree tpu_f32h  cpu_f32   0.9998
+agree tpu_f32h  gpu_f16   0.9393
+agree cpu_f32   gpu_f16   0.9393
+tpu_f16 corr with cpu_f32 0.97462 zeros 186972 info {'frozen': '10c3f4ee9a395caa', 'adapters': '4fe7d020c26c586c', 'batches': '05678b00ce233e38', 'n': [48, 48, 48, 48, 48, 48, 32], 'keys': ['attention_mask', 'input_ids', 'labels']}
+tpu_f32 corr with cpu_f32 0.97271 zeros 184320 info {'frozen': '10c3f4ee9a395caa', 'adapters': '4fe7d020c26c586c', 'batches': '05678b00ce233e38', 'n': [48, 48, 48, 48, 48, 48, 32], 'keys': ['attention_mask', 'input_ids', 'labels']}
+tpu_f16h corr with cpu_f32 0.94991 zeros 186893 info {'frozen': '10c3f4ee9a395caa', 'adapters': '4fe7d020c26c586c', 'batches': '05678b00ce233e38', 'n': [48, 48, 48, 48, 48, 48, 32], 'keys': ['attention_mask', 'input_ids', 'labels']}
+tpu_f16c corr with cpu_f32 0.98750 zeros 186877 info {'frozen': '10c3f4ee9a395caa', 'adapters': '4fe7d020c26c586c', 'batches': '05678b00ce233e38', 'n': [48, 48, 48, 48, 48, 48, 32], 'keys': ['attention_mask', 'input_ids', 'labels']}
+tpu_f32h corr with cpu_f32 1.00000 zeros 185856 info {'frozen': '10c3f4ee9a395caa', 'adapters': '4fe7d020c26c586c', 'batches': '05678b00ce233e38', 'n': [48, 48, 48, 48, 48, 48, 32], 'keys': ['attention_mask', 'input_ids', 'labels']}
+cpu_f32 corr with cpu_f32 1.00000 zeros 185856 info {'frozen': '10c3f4ee9a395caa', 'adapters': '4fe7d020c26c586c', 'batches': '05678b00ce233e38', 'n': [48, 48, 48, 48, 48, 48, 32], 'keys': ['attention_mask', 'input_ids', 'labels']}
+layer-wise agreement gpu_f16 vs tpu_f16 / cpu_f32 vs gpu_f16 / cpu_f32 vs tpu_f16
+Traceback (most recent call last):
+  File "/home/huisun/sparseadapter/snip_cmp.py", line 16, in <module>
+    if '.0.' in n or '.5.' in n or '.11.' in n: print(n.replace('pretrained_model.roberta.encoder.',''),*['%.3f'%(M[a][q]==M[b][q]).float().mean() for a,b in (('gpu_f16','tpu_f16h','tpu_f16c'),('cpu_f32','gpu_f16'),('cpu_f32','tpu_f32h'))])
+                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/snip_cmp.py", line 16, in <listcomp>
+    if '.0.' in n or '.5.' in n or '.11.' in n: print(n.replace('pretrained_model.roberta.encoder.',''),*['%.3f'%(M[a][q]==M[b][q]).float().mean() for a,b in (('gpu_f16','tpu_f16h','tpu_f16c'),('cpu_f32','gpu_f16'),('cpu_f32','tpu_f32h'))])
+                                                                                                                                                       ^^^
+ValueError: too many values to unpack (expected 2)
+

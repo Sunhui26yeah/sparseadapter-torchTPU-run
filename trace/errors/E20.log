@@ -556,3 +556,566 @@ num_unbounded_dynamic_hits=0
 peak_compilation_memory_bytes=unknown
 
 
+==== occurrence 2 at 2026-12-28T05:37:31Z (tpu)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798436201.106856   18189 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/libtpu/libtpu.so
+I0000 00:00:1798436202.297289   18189 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798436202.298768   18189 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+12/28/2026 05:36:44 - WARNING - __main__ -   Process rank: -1, device: tpu:0, n_gpu: 1distributed training: False, 16-bits training: False
+12/28/2026 05:36:44 - INFO - __main__ -   Training/evaluation parameters TrainingArguments(
+_n_gpu=1,
+adafactor=False,
+adam_beta1=0.9,
+adam_beta2=0.999,
+adam_epsilon=1e-08,
+dataloader_drop_last=False,
+dataloader_num_workers=0,
+dataloader_pin_memory=True,
+ddp_find_unused_parameters=None,
+debug=[],
+deepspeed=None,
+device_ids=0,
+disable_tqdm=False,
+do_eval=True,
+do_predict=False,
+do_train=True,
+eval_accumulation_steps=None,
+eval_steps=10,
+evaluation_strategy=IntervalStrategy.NO,
+fp16=False,
+fp16_backend=auto,
+fp16_full_eval=False,
+fp16_opt_level=O1,
+gradient_accumulation_steps=1,
+greater_is_better=True,
+group_by_length=False,
+ignore_data_skip=False,
+label_names=None,
+label_smoothing_factor=0.0,
+learning_rate=0.0001,
+length=10,
+length_column_name=length,
+load_best_model_at_end=False,
+local_rank=-1,
+log_level=-1,
+log_level_replica=-1,
+log_on_each_node=True,
+logging_dir=/home/huisun/sparseadapter/runs/attempt-5/ckpt/runs/Dec28_05-36-44_t1v-n-5a2514ba-w-0,
+logging_first_step=False,
+logging_steps=10,
+logging_strategy=IntervalStrategy.STEPS,
+lr_scheduler_type=SchedulerType.LINEAR,
+max_grad_norm=1.0,
+max_steps=60,
+metric_for_best_model=accuracy,
+mp_parameters=,
+no_cuda=False,
+num_train_epochs=10.0,
+output_dir=/home/huisun/sparseadapter/runs/attempt-5/ckpt,
+overwrite_output_dir=True,
+past_index=-1,
+per_device_eval_batch_size=48,
+per_device_train_batch_size=48,
+prediction_loss_only=False,
+push_to_hub=False,
+push_to_hub_model_id=ckpt,
+push_to_hub_organization=None,
+push_to_hub_token=None,
+remove_unused_columns=True,
+report_to=['tensorboard'],
+resume_from_checkpoint=None,
+run_name=/home/huisun/sparseadapter/runs/attempt-5/ckpt,
+save_steps=50,
+save_strategy=IntervalStrategy.STEPS,
+save_total_limit=None,
+seed=42,
+sharded_ddp=[],
+skip_memory_metrics=True,
+tpu_metrics_debug=False,
+tpu_num_cores=None,
+use_legacy_prediction_loop=False,
+warmup_ratio=0.0,
+warmup_steps=0,
+weight_decay=0.1,
+)
+12/28/2026 05:36:44 - INFO - __main__ -   Tuning Strategy TrainingArguments(
+_n_gpu=1,
+adafactor=False,
+adam_beta1=0.9,
+adam_beta2=0.999,
+adam_epsilon=1e-08,
+dataloader_drop_last=False,
+dataloader_num_workers=0,
+dataloader_pin_memory=True,
+ddp_find_unused_parameters=None,
+debug=[],
+deepspeed=None,
+device_ids=0,
+disable_tqdm=False,
+do_eval=True,
+do_predict=False,
+do_train=True,
+eval_accumulation_steps=None,
+eval_steps=10,
+evaluation_strategy=IntervalStrategy.NO,
+fp16=False,
+fp16_backend=auto,
+fp16_full_eval=False,
+fp16_opt_level=O1,
+gradient_accumulation_steps=1,
+greater_is_better=True,
+group_by_length=False,
+ignore_data_skip=False,
+label_names=None,
+label_smoothing_factor=0.0,
+learning_rate=0.0001,
+length=10,
+length_column_name=length,
+load_best_model_at_end=False,
+local_rank=-1,
+log_level=-1,
+log_level_replica=-1,
+log_on_each_node=True,
+logging_dir=/home/huisun/sparseadapter/runs/attempt-5/ckpt/runs/Dec28_05-36-44_t1v-n-5a2514ba-w-0,
+logging_first_step=False,
+logging_steps=10,
+logging_strategy=IntervalStrategy.STEPS,
+lr_scheduler_type=SchedulerType.LINEAR,
+max_grad_norm=1.0,
+max_steps=60,
+metric_for_best_model=accuracy,
+mp_parameters=,
+no_cuda=False,
+num_train_epochs=10.0,
+output_dir=/home/huisun/sparseadapter/runs/attempt-5/ckpt,
+overwrite_output_dir=True,
+past_index=-1,
+per_device_eval_batch_size=48,
+per_device_train_batch_size=48,
+prediction_loss_only=False,
+push_to_hub=False,
+push_to_hub_model_id=ckpt,
+push_to_hub_organization=None,
+push_to_hub_token=None,
+remove_unused_columns=True,
+report_to=['tensorboard'],
+resume_from_checkpoint=None,
+run_name=/home/huisun/sparseadapter/runs/attempt-5/ckpt,
+save_steps=50,
+save_strategy=IntervalStrategy.STEPS,
+save_total_limit=None,
+seed=42,
+sharded_ddp=[],
+skip_memory_metrics=True,
+tpu_metrics_debug=False,
+tpu_num_cores=None,
+use_legacy_prediction_loop=False,
+warmup_ratio=0.0,
+warmup_steps=0,
+weight_decay=0.1,
+)
+12/28/2026 05:36:44 - INFO - __main__ -   Pruning Options PruneArguments(prune_iterations=1, sparsity=0.25, begin=0.0, pruner='snip', compression=0.0, prune_epochs=1, compression_schedule='exponential', mask_scope='global', prune_dataset_ratio=10, prune_batch_size=256, prune_bias=False, prune_batchnorm=False, prune_residual=False, prune_train_mode=False, reinitialize=False, shuffle=False, invert=False, structured=False)
+I0000 00:00:1798436204.382255   18189 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798436204.791660   18189 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+[INFO|configuration_utils.py:530] 2026-12-28 05:36:46,894 >> loading configuration file https://huggingface.co/roberta-base/resolve/main/config.json from cache at /home/huisun/.cache/huggingface/transformers/733bade19e5f0ce98e6531021dd5180994bb2f7b8bd7e80c7968805834ba351e.35205c6cfc956461d8515139f0f8dd5d207a2f336c0c3a83b4bc8dca3518e37b
+[INFO|configuration_utils.py:566] 2026-12-28 05:36:46,895 >> Model config RobertaConfig {
+  "architectures": [
+    "RobertaForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "eos_token_id": 2,
+  "finetuning_task": "mrpc",
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.9.0.dev0",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 50265
+}
+
+[INFO|configuration_utils.py:530] 2026-12-28 05:36:47,060 >> loading configuration file https://huggingface.co/roberta-base/resolve/main/config.json from cache at /home/huisun/.cache/huggingface/transformers/733bade19e5f0ce98e6531021dd5180994bb2f7b8bd7e80c7968805834ba351e.35205c6cfc956461d8515139f0f8dd5d207a2f336c0c3a83b4bc8dca3518e37b
+[INFO|configuration_utils.py:566] 2026-12-28 05:36:47,060 >> Model config RobertaConfig {
+  "architectures": [
+    "RobertaForMaskedLM"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": 0,
+  "eos_token_id": 2,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_norm_eps": 1e-05,
+  "max_position_embeddings": 514,
+  "model_type": "roberta",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "position_embedding_type": "absolute",
+  "transformers_version": "4.9.0.dev0",
+  "type_vocab_size": 1,
+  "use_cache": true,
+  "vocab_size": 50265
+}
+
+[INFO|tokenization_utils_base.py:1717] 2026-12-28 05:36:47,559 >> loading file https://huggingface.co/roberta-base/resolve/main/vocab.json from cache at /home/huisun/.cache/huggingface/transformers/d3ccdbfeb9aaa747ef20432d4976c32ee3fa69663b379deb253ccfce2bb1fdc5.d67d6b367eb24ab43b08ad55e014cf254076934f71d832bbab9ad35644a375ab
+[INFO|tokenization_utils_base.py:1717] 2026-12-28 05:36:47,559 >> loading file https://huggingface.co/roberta-base/resolve/main/merges.txt from cache at /home/huisun/.cache/huggingface/transformers/cafdecc90fcab17011e12ac813dd574b4b3fea39da6dd817813efa010262ff3f.5d12962c5ee615a4c803841266e9c3be9a691a924f72d395d3a6c6c81157788b
+[INFO|tokenization_utils_base.py:1717] 2026-12-28 05:36:47,559 >> loading file https://huggingface.co/roberta-base/resolve/main/tokenizer.json from cache at /home/huisun/.cache/huggingface/transformers/d53fc0fa09b8342651efd4073d75e19617b3e51287c2a535becda5808a8db287.fc9576039592f026ad76a1c231b89aee8668488c671dfbe6616bab2ed298d730
+[INFO|tokenization_utils_base.py:1717] 2026-12-28 05:36:47,559 >> loading file https://huggingface.co/roberta-base/resolve/main/added_tokens.json from cache at None
+[INFO|tokenization_utils_base.py:1717] 2026-12-28 05:36:47,559 >> loading file https://huggingface.co/roberta-base/resolve/main/special_tokens_map.json from cache at None
+[INFO|tokenization_utils_base.py:1717] 2026-12-28 05:36:47,559 >> loading file https://huggingface.co/roberta-base/resolve/main/tokenizer_config.json from cache at /home/huisun/.cache/huggingface/transformers/dfe8f1ad04cb25b61a647e3d13620f9bf0a0f51d277897b232a5735297134132.024cc07195c0ba0b51d4f80061c6115996ff26233f3d04788855b23cdf13fbd5
+[INFO|modeling_utils.py:1161] 2026-12-28 05:36:47,704 >> loading weights file https://huggingface.co/roberta-base/resolve/main/pytorch_model.bin from cache at /home/huisun/.cache/huggingface/transformers/51ba668f7ff34e7cdfa9561e8361747738113878850a7d717dbc69de8683aaad.c7efaa30a0d80b2958b876969faa180e485944a849deee4ad482332de65365a7
+============================ init weights is called! ====================================
+============================ init weights is called! ====================================
+[WARNING|modeling_utils.py:1337] 2026-12-28 05:36:48,951 >> Some weights of the model checkpoint at roberta-base were not used when initializing RobertaForSequenceClassification: ['lm_head.dense.bias', 'roberta.pooler.dense.bias', 'lm_head.dense.weight', 'lm_head.bias', 'roberta.pooler.dense.weight', 'lm_head.decoder.weight', 'lm_head.layer_norm.weight', 'lm_head.layer_norm.bias']
+- This IS expected if you are initializing RobertaForSequenceClassification from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing RobertaForSequenceClassification from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+[WARNING|modeling_utils.py:1348] 2026-12-28 05:36:48,951 >> Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+tune roberta.encoder.layer.0.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.0.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.0.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.0.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.0.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.0.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.0.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.0.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.0.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.0.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.0.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.0.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.1.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.1.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.1.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.1.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.1.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.1.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.1.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.1.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.1.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.1.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.1.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.1.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.2.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.2.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.2.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.2.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.2.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.2.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.2.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.2.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.2.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.2.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.2.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.2.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.3.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.3.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.3.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.3.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.3.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.3.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.3.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.3.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.3.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.3.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.3.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.3.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.4.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.4.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.4.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.4.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.4.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.4.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.4.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.4.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.4.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.4.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.4.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.4.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.5.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.5.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.5.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.5.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.5.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.5.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.5.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.5.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.5.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.5.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.5.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.5.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.6.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.6.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.6.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.6.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.6.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.6.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.6.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.6.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.6.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.6.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.6.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.6.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.7.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.7.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.7.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.7.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.7.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.7.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.7.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.7.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.7.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.7.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.7.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.7.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.8.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.8.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.8.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.8.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.8.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.8.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.8.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.8.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.8.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.8.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.8.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.8.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.9.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.9.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.9.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.9.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.9.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.9.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.9.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.9.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.9.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.9.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.9.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.9.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.10.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.10.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.10.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.10.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.10.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.10.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.10.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.10.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.10.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.10.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.10.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.10.output.ef_ffn_adapter.up_proj.bias
+tune roberta.encoder.layer.11.attention.output.ef_attn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.11.attention.output.ef_attn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.11.attention.output.ef_attn_adapter.down_proj.weight
+tune roberta.encoder.layer.11.attention.output.ef_attn_adapter.down_proj.bias
+tune roberta.encoder.layer.11.attention.output.ef_attn_adapter.up_proj.weight
+tune roberta.encoder.layer.11.attention.output.ef_attn_adapter.up_proj.bias
+tune roberta.encoder.layer.11.output.ef_ffn_adapter.adapter_layer_norm_before.weight
+tune roberta.encoder.layer.11.output.ef_ffn_adapter.adapter_layer_norm_before.bias
+tune roberta.encoder.layer.11.output.ef_ffn_adapter.down_proj.weight
+tune roberta.encoder.layer.11.output.ef_ffn_adapter.down_proj.bias
+tune roberta.encoder.layer.11.output.ef_ffn_adapter.up_proj.weight
+tune roberta.encoder.layer.11.output.ef_ffn_adapter.up_proj.bias
+
+Running tokenizer on dataset:   0%|          | 0/1725 [00:00<?, ? examples/s]
+Running tokenizer on dataset:  58%|█████▊    | 1000/1725 [00:00<00:00, 6252.04 examples/s]
+Running tokenizer on dataset: 100%|██████████| 1725/1725 [00:00<00:00, 6653.73 examples/s]
+Running tokenizer on dataset: 100%|██████████| 1725/1725 [00:00<00:00, 6514.37 examples/s]
+12/28/2026 05:36:49 - INFO - __main__ -   Sample 2619 of the training set: {'sentence1': 'The proceedings were taken up with prosecutors outlining their case against Amrozi , reading 33 pages of documents outlining allegations against him .', 'sentence2': 'Proceedings were taken up with prosecutors outlining their case against Amrozi , reading a 33-page accusation letter to the court .', 'label': 1, 'idx': 2916, 'input_ids': [0, 133, 7069, 58, 551, 62, 19, 3659, 24387, 49, 403, 136, 1918, 1001, 6182, 2156, 2600, 2357, 6052, 9, 2339, 24387, 1857, 136, 123, 479, 2, 2, 10653, 32326, 1033, 58, 551, 62, 19, 3659, 24387, 49, 403, 136, 1918, 1001, 6182, 2156, 2600, 10, 2357, 12, 8596, 17984, 1601, 7, 5, 461, 479, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}.
+12/28/2026 05:36:49 - INFO - __main__ -   Sample 456 of the training set: {'sentence1': "Chechen officials working for the Moscow-backed government are a frequent target for rebels and tension is running high ahead of next Sunday 's presidential election in war-torn Chechnya .", 'sentence2': "Officials in Chechnya 's Moscow-backed government are a frequent target for rebels , and tension is running high ahead of Sunday 's presidential election in the war-ravaged region .", 'label': 1, 'idx': 509, 'input_ids': [0, 16764, 8224, 503, 447, 13, 5, 3467, 12, 6996, 168, 32, 10, 7690, 1002, 13, 7369, 8, 8556, 16, 878, 239, 789, 9, 220, 395, 128, 29, 1939, 729, 11, 997, 12, 25566, 3576, 13212, 2636, 479, 2, 2, 35779, 11, 3576, 13212, 2636, 128, 29, 3467, 12, 6996, 168, 32, 10, 7690, 1002, 13, 7369, 2156, 8, 8556, 16, 878, 239, 789, 9, 395, 128, 29, 1939, 729, 11, 5, 997, 12, 6472, 4628, 976, 479, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}.
+12/28/2026 05:36:49 - INFO - __main__ -   Sample 102 of the training set: {'sentence1': "Standard & Poor 's 500 stock index futures declined 4.40 points to 983.50 , while Nasdaq futures fell 6.5 points to 1,206.50 .", 'sentence2': "The Standard & Poor 's 500 Index was up 1.75 points , or 0.18 percent , to 977.68 .", 'label': 0, 'idx': 116, 'input_ids': [0, 35167, 359, 11253, 128, 29, 1764, 388, 1965, 5060, 1981, 204, 4, 1749, 332, 7, 361, 6361, 4, 1096, 2156, 150, 4417, 5946, 5060, 1064, 231, 4, 245, 332, 7, 112, 6, 27639, 4, 1096, 479, 2, 2, 133, 5787, 359, 11253, 128, 29, 1764, 4648, 21, 62, 112, 4, 2545, 332, 2156, 50, 321, 4, 1366, 135, 2156, 7, 361, 4718, 4, 4671, 479, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}.
+/home/huisun/sparseadapter/repo/examples/pytorch/text-classification/./run_glue_sparse.py:499: FutureWarning: load_metric is deprecated and will be removed in the next major version of datasets. Use 'evaluate.load' instead, from the new library 🤗 Evaluate: https://huggingface.co/docs/evaluate
+  metric = load_metric("glue", data_args.task_name)
+/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/datasets/load.py:764: FutureWarning: The repository for glue contains custom code which must be executed to correctly load the metric. You can inspect the repository content at https://raw.githubusercontent.com/huggingface/datasets/2.21.0/metrics/glue/glue.py
+You can avoid this message in future by passing the argument `trust_remote_code=True`.
+Passing `trust_remote_code=True` will be mandatory to load this metric from the next major release of `datasets`.
+  warnings.warn(
+[INFO|trainer_sparse.py:423] 2026-12-28 05:36:50,111 >> max_steps is given, it will override any value given in num_train_epochs
+[INFO|trainer_sparse.py:540] 2026-12-28 05:36:50,112 >> The following columns in the training set  don't have a corresponding argument in `PETLEncModel.forward` and have been ignored: idx, sentence1, sentence2.
+[INFO|trainer_sparse.py:540] 2026-12-28 05:36:50,113 >> The following columns in the training set  don't have a corresponding argument in `PETLEncModel.forward` and have been ignored: idx, sentence1, sentence2.
+[INFO|trainer_sparse.py:1240] 2026-12-28 05:36:50,120 >> ***** Running training *****
+[INFO|trainer_sparse.py:1241] 2026-12-28 05:36:50,120 >>   Num examples = 3668
+[INFO|trainer_sparse.py:1242] 2026-12-28 05:36:50,120 >>   Num Epochs = 1
+[INFO|trainer_sparse.py:1243] 2026-12-28 05:36:50,120 >>   Instantaneous batch size per device = 48
+[INFO|trainer_sparse.py:1244] 2026-12-28 05:36:50,120 >>   Total train batch size (w. parallel, distributed & accumulation) = 48
+[INFO|trainer_sparse.py:1245] 2026-12-28 05:36:50,120 >>   Gradient Accumulation steps = 1
+[INFO|trainer_sparse.py:1246] 2026-12-28 05:36:50,120 >>   Total optimization steps = 60
+
+  0%|          | 0/60 [00:00<?, ?it/s]/home/huisun/sparseadapter/repo/src/transformers/pruning/pruners.py:66: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.scaler = torch.cuda.amp.GradScaler()
+/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/torch/cuda/amp/grad_scaler.py:31: UserWarning: torch.cuda.amp.GradScaler is enabled, but CUDA is not available.  Disabling.
+  super().__init__(
+
+
+  0%|          | 0/1 [00:00<?, ?it/s][A/home/huisun/sparseadapter/repo/src/transformers/pruning/pruners.py:39: UserWarning: //TorchTpu/Performance// TPU is using HIGHEST precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:84.)
+  return func(*args, **kwargs).to(torch.float16)
+I0000 00:00:1798436210.147872   18401 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1798436210.147892   18401 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+
+
+100%|██████████| 1/1 [00:05<00:00,  5.38s/it][A
+100%|██████████| 1/1 [00:05<00:00,  5.38s/it]
+[INFO|trainer_sparse.py:1323] 2026-12-28 05:36:55,532 >> Sparsity is updated, now it is 0.25.
+
+  2%|▏         | 1/60 [00:05<05:24,  5.50s/it]
+  3%|▎         | 2/60 [00:07<03:12,  3.31s/it]
+  5%|▌         | 3/60 [00:07<01:57,  2.07s/it]
+  7%|▋         | 4/60 [00:08<01:14,  1.34s/it]
+  8%|▊         | 5/60 [00:08<00:51,  1.07it/s]
+ 10%|█         | 6/60 [00:08<00:37,  1.45it/s]
+ 12%|█▏        | 7/60 [00:08<00:28,  1.87it/s]
+ 13%|█▎        | 8/60 [00:08<00:22,  2.31it/s]
+ 15%|█▌        | 9/60 [00:09<00:18,  2.71it/s]
+ 17%|█▋        | 10/60 [00:09<00:16,  3.09it/s]
+                                               
+{'loss': 0.6272, 'learning_rate': 8.333333333333334e-05, 'epoch': 0.13}
+
+ 17%|█▋        | 10/60 [00:09<00:16,  3.09it/s]
+ 18%|█▊        | 11/60 [00:09<00:14,  3.27it/s]
+ 20%|██        | 12/60 [00:09<00:13,  3.58it/s]
+ 22%|██▏       | 13/60 [00:10<00:12,  3.81it/s]
+ 23%|██▎       | 14/60 [00:10<00:11,  3.99it/s]
+ 25%|██▌       | 15/60 [00:10<00:10,  4.12it/s]
+ 27%|██▋       | 16/60 [00:10<00:10,  4.22it/s]
+ 28%|██▊       | 17/60 [00:11<00:10,  4.28it/s]
+ 30%|███       | 18/60 [00:11<00:09,  4.32it/s]
+ 32%|███▏      | 19/60 [00:11<00:09,  4.38it/s]
+ 33%|███▎      | 20/60 [00:11<00:09,  4.41it/s]
+                                               
+{'loss': 0.6312, 'learning_rate': 6.666666666666667e-05, 'epoch': 0.26}
+
+ 33%|███▎      | 20/60 [00:11<00:09,  4.41it/s]
+ 35%|███▌      | 21/60 [00:11<00:08,  4.36it/s]
+ 37%|███▋      | 22/60 [00:12<00:08,  4.39it/s]
+ 38%|███▊      | 23/60 [00:12<00:08,  4.42it/s]
+ 40%|████      | 24/60 [00:12<00:08,  4.39it/s]
+ 42%|████▏     | 25/60 [00:12<00:08,  4.36it/s]
+ 43%|████▎     | 26/60 [00:13<00:07,  4.34it/s]
+ 45%|████▌     | 27/60 [00:13<00:07,  4.30it/s]
+ 47%|████▋     | 28/60 [00:13<00:07,  4.29it/s]
+ 48%|████▊     | 29/60 [00:13<00:07,  4.27it/s]
+ 50%|█████     | 30/60 [00:14<00:07,  4.25it/s]
+                                               
+{'loss': 0.6063, 'learning_rate': 5e-05, 'epoch': 0.39}
+
+ 50%|█████     | 30/60 [00:14<00:07,  4.25it/s]
+ 52%|█████▏    | 31/60 [00:14<00:06,  4.19it/s]
+ 53%|█████▎    | 32/60 [00:14<00:06,  4.20it/s]
+ 55%|█████▌    | 33/60 [00:14<00:06,  4.18it/s]
+ 57%|█████▋    | 34/60 [00:14<00:06,  4.20it/s]
+ 58%|█████▊    | 35/60 [00:15<00:05,  4.20it/s]
+ 60%|██████    | 36/60 [00:15<00:05,  4.19it/s]
+ 62%|██████▏   | 37/60 [00:15<00:05,  4.21it/s]
+ 63%|██████▎   | 38/60 [00:15<00:05,  4.28it/s]
+ 65%|██████▌   | 39/60 [00:16<00:04,  4.30it/s]
+ 67%|██████▋   | 40/60 [00:16<00:04,  4.32it/s]
+                                               
+{'loss': 0.6499, 'learning_rate': 3.3333333333333335e-05, 'epoch': 0.52}
+
+ 67%|██████▋   | 40/60 [00:16<00:04,  4.32it/s]
+ 68%|██████▊   | 41/60 [00:16<00:04,  4.28it/s]
+ 70%|███████   | 42/60 [00:16<00:04,  4.31it/s]
+ 72%|███████▏  | 43/60 [00:17<00:03,  4.34it/s]
+ 73%|███████▎  | 44/60 [00:17<00:03,  4.34it/s]
+ 75%|███████▌  | 45/60 [00:17<00:03,  4.35it/s]
+ 77%|███████▋  | 46/60 [00:17<00:03,  4.35it/s]
+ 78%|███████▊  | 47/60 [00:17<00:02,  4.35it/s]
+ 80%|████████  | 48/60 [00:18<00:02,  4.36it/s]
+ 82%|████████▏ | 49/60 [00:18<00:02,  4.36it/s]
+ 83%|████████▎ | 50/60 [00:18<00:02,  4.37it/s]
+                                               
+{'loss': 0.623, 'learning_rate': 1.6666666666666667e-05, 'epoch': 0.65}
+
+ 83%|████████▎ | 50/60 [00:18<00:02,  4.37it/s][INFO|trainer_sparse.py:2007] 2026-12-28 05:37:08,946 >> Saving model checkpoint to /home/huisun/sparseadapter/runs/attempt-5/ckpt/checkpoint-50
+[INFO|configuration_utils.py:364] 2026-12-28 05:37:08,947 >> Configuration saved in /home/huisun/sparseadapter/runs/attempt-5/ckpt/checkpoint-50/config.json
+[INFO|modeling_utils.py:898] 2026-12-28 05:37:09,765 >> Model weights saved in /home/huisun/sparseadapter/runs/attempt-5/ckpt/checkpoint-50/pytorch_model.bin
+[INFO|tokenization_utils_base.py:1948] 2026-12-28 05:37:09,765 >> tokenizer config file saved in /home/huisun/sparseadapter/runs/attempt-5/ckpt/checkpoint-50/tokenizer_config.json
+[INFO|tokenization_utils_base.py:1954] 2026-12-28 05:37:09,765 >> Special tokens file saved in /home/huisun/sparseadapter/runs/attempt-5/ckpt/checkpoint-50/special_tokens_map.json
+
+ 85%|████████▌ | 51/60 [00:19<00:04,  1.81it/s]
+ 87%|████████▋ | 52/60 [00:20<00:03,  2.20it/s]
+ 88%|████████▊ | 53/60 [00:20<00:02,  2.57it/s]
+ 90%|█████████ | 54/60 [00:20<00:02,  2.91it/s]
+ 92%|█████████▏| 55/60 [00:20<00:01,  3.23it/s]
+ 93%|█████████▎| 56/60 [00:21<00:01,  3.48it/s]
+ 95%|█████████▌| 57/60 [00:21<00:00,  3.68it/s]
+ 97%|█████████▋| 58/60 [00:21<00:00,  3.79it/s]
+ 98%|█████████▊| 59/60 [00:21<00:00,  3.93it/s]
+100%|██████████| 60/60 [00:22<00:00,  4.02it/s]
+                                               
+{'loss': 0.5918, 'learning_rate': 0.0, 'epoch': 0.78}
+
+100%|██████████| 60/60 [00:22<00:00,  4.02it/s][INFO|trainer_sparse.py:1456] 2026-12-28 05:37:12,373 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+
+                                               
+{'train_runtime': 22.253, 'train_samples_per_second': 129.421, 'train_steps_per_second': 2.696, 'train_loss': 0.6215671459833781, 'epoch': 0.78}
+
+100%|██████████| 60/60 [00:22<00:00,  4.02it/s]
+100%|██████████| 60/60 [00:22<00:00,  2.70it/s]
+[INFO|trainer_sparse.py:2007] 2026-12-28 05:37:12,375 >> Saving model checkpoint to /home/huisun/sparseadapter/runs/attempt-5/ckpt
+[INFO|configuration_utils.py:364] 2026-12-28 05:37:12,375 >> Configuration saved in /home/huisun/sparseadapter/runs/attempt-5/ckpt/config.json
+[INFO|modeling_utils.py:898] 2026-12-28 05:37:13,189 >> Model weights saved in /home/huisun/sparseadapter/runs/attempt-5/ckpt/pytorch_model.bin
+[INFO|tokenization_utils_base.py:1948] 2026-12-28 05:37:13,189 >> tokenizer config file saved in /home/huisun/sparseadapter/runs/attempt-5/ckpt/tokenizer_config.json
+[INFO|tokenization_utils_base.py:1954] 2026-12-28 05:37:13,189 >> Special tokens file saved in /home/huisun/sparseadapter/runs/attempt-5/ckpt/special_tokens_map.json
+***** train metrics *****
+  epoch                    =       0.78
+  train_loss               =     0.6216
+  train_runtime            = 0:00:22.25
+  train_samples            =       3668
+  train_samples_per_second =    129.421
+  train_steps_per_second   =      2.696
+12/28/2026 05:37:13 - INFO - __main__ -   *** Evaluate ***
+[INFO|trainer_sparse.py:540] 2026-12-28 05:37:13,272 >> The following columns in the evaluation set  don't have a corresponding argument in `PETLEncModel.forward` and have been ignored: idx, sentence1, sentence2.
+[INFO|trainer_sparse.py:2255] 2026-12-28 05:37:13,273 >> ***** Running Evaluation *****
+[INFO|trainer_sparse.py:2257] 2026-12-28 05:37:13,273 >>   Num examples = 408
+[INFO|trainer_sparse.py:2260] 2026-12-28 05:37:13,273 >>   Batch size = 48
+
+  0%|          | 0/9 [00:00<?, ?it/s]
+ 33%|███▎      | 3/9 [00:00<00:00, 15.89it/s]
+ 56%|█████▌    | 5/9 [00:00<00:00, 11.75it/s]
+ 78%|███████▊  | 7/9 [00:00<00:00, 10.60it/s]
+100%|██████████| 9/9 [00:02<00:00,  2.82it/s]
+100%|██████████| 9/9 [00:02<00:00,  3.97it/s]
+***** eval metrics *****
+  epoch                   =       0.78
+  eval_accuracy           =     0.6838
+  eval_combined_score     =      0.748
+  eval_f1                 =     0.8122
+  eval_loss               =     0.5849
+  eval_runtime            = 0:00:02.76
+  eval_samples            =        408
+  eval_samples_per_second =    147.571
+  eval_steps_per_second   =      3.255
+I0000 00:00:1798436237.207769   18189 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798436237.207798   18189 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=156376
+num_cache_hits=156023 {99.7%}
+num_compilations=353
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+
