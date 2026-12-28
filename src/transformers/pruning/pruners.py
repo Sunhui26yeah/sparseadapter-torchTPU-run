@@ -4,10 +4,17 @@ import torch.nn.functional as F
 import copy
 import types
 from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Tuple, Union
-from torch.cuda.amp import autocast
+from torch import autocast
 from petl.petl_factory import Adapter_Layer
 import numpy as np
 import math
+
+def _kth_smallest(x, k):
+    """Value of the k-th smallest element; computed on the CPU on the TPU backend, which has no kthvalue kernel."""
+    if x.device.type == "tpu":
+        return torch.kthvalue(x.cpu(), k)[0].to(x.device)
+    return torch.kthvalue(x, k)[0]
+
 
 class Pruner:
     def __init__(self, masked_parameters):
@@ -33,7 +40,7 @@ class Pruner:
         global_scores = torch.cat([torch.flatten(v) for v in self.scores.values()])
         k = math.ceil((1.0 - sparsity) * global_scores.numel())
         if not k < 1:
-            threshold, _ = torch.kthvalue(global_scores, k)
+            threshold = _kth_smallest(global_scores, k)
             for mask, param in self.masked_parameters:
                 score = self.scores[id(param)]
                 zero = torch.tensor([0.]).to(mask.device)
@@ -48,7 +55,7 @@ class Pruner:
             score = self.scores[id(param)]
             k = int((1.0 - sparsity) * score.numel())
             if not k < 1:
-                threshold, _ = torch.kthvalue(torch.flatten(score), k)
+                threshold = _kth_smallest(torch.flatten(score), k)
                 zero = torch.tensor([0.]).to(mask.device)
                 one = torch.tensor([1.]).to(mask.device)
                 mask.copy_(torch.where(score <= threshold, zero, one))
@@ -144,7 +151,7 @@ class SNIP(Pruner):
         # compute gradient
         for batch_idx, inputs in enumerate(dataloader):
             inputs = self._prepare_inputs(inputs)
-            with autocast():
+            with autocast(self.device.type, dtype=torch.float16):
                 loss = compute_loss(model, inputs)
                 loss = loss.mean()
             loss.backward()
@@ -233,7 +240,7 @@ class SynFlow(Pruner):
         input_ids = nextiter['input_ids']
         latent_dim = model.module.base_model.n_embd # roberta model
         outputs = 0
-        with autocast():
+        with autocast(self.device.type, dtype=torch.float16):
             for name, module in model.module.named_modules():
                 if isinstance(module, Adapter_Layer):
                     inputs = torch.ones([1] + list(input_ids[0, :].shape) + [latent_dim]).to(device)

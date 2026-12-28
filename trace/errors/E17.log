@@ -1,0 +1,4 @@
+==== occurrence 1 at 2026-12-28T05:24:47Z (tpu)
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/attempt-2/ckpt/pytorch_model.bin'
+(only the last line was kept by the calling command)
+
