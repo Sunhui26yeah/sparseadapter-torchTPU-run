@@ -1,0 +1,63 @@
+==== occurrence 1 at 2026-12-28T05:22:33Z (tpu)
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+OK   autocast f16 torch.float16 0.01s
+OK   autocast bf16 torch.bfloat16 0.25s
+/home/huisun/sparseadapter/probe_ops.py:13: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(): return (a.to(d)@w.to(d).T).dtype
+/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/torch/cuda/amp/autocast_mode.py:54: UserWarning: CUDA is not available or torch_xla is imported. Disabling autocast.
+  super().__init__(
+OK   cuda.amp.autocast on tpu tensors torch.float32 0.04s
+FAIL kthvalue 9.4M RuntimeError operator 'aten::kthvalue.values' is not implemented for TPU. Please file a feature request
+OK   f16 subnormals ([2.9802322387695312e-06, 1.1920928955078125e-07, 5.960464477539063e-08, 0.0], [2.9802322387695312e-06, 1.1920928955078125e-07, 5.960464477539063e-08, 0.0]) 0.03s
+OK   mask grad (torch.float32, 0.16698788106441498) 0.08s
+FAIL DataParallel tpu AttributeError module 'torch._C' has no attribute '_scatter'
+OK   sdp softmax/gelu/ce 5.038311004638672 0.14s
+OK   autocast registered dtypes torch.float16 0.00s
+num_cache_hits=5 {18.5%}
+num_compilations=22
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+__init__.py
+__pycache__
+_internal
+_loader.py
+_tcmalloc_check.py
+_versioned_so_loader.py
+csrc
+include
+venv311/lib/python3.11/site-packages/torch_tpu/_internal/device/_device_module.py
+                          ~~~~~~~~~^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 2861, in __getitem__
+    return self._getitem(key)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/datasets/arrow_dataset.py", line 2846, in _getitem
+    formatted_output = format_table(
+                       ^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/datasets/formatting/formatting.py", line 633, in format_table
+    return formatter(pa_table, query_type=query_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/datasets/formatting/formatting.py", line 399, in __call__
+    return self.format_column(pa_table)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/datasets/formatting/np_formatter.py", line 94, in format_column
+    column = self.numpy_arrow_extractor().extract_column(pa_table)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/datasets/formatting/formatting.py", line 162, in extract_column
+    return self._arrow_array_to_numpy(pa_table[pa_table.column_names[0]])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/datasets/formatting/formatting.py", line 197, in _arrow_array_to_numpy
+    return np.array(array, copy=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Unable to avoid copy while creating an array as requested.
+If using `np.array(obj, copy=False)` replace it with `np.asarray(obj)` to allow a copy when needed (no behavior change in NumPy 1.x).
+For more details, see https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword.
+

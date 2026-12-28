@@ -1,0 +1,71 @@
+==== occurrence 1 at 2026-12-28T05:23:04Z (tpu)
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+Successfully installed datasets-2.21.0
+No broken requirements found.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+<string>:6: FutureWarning: load_metric is deprecated and will be removed in the next major version of datasets. Use 'evaluate.load' instead, from the new library 🤗 Evaluate: https://huggingface.co/docs/evaluate
+/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/datasets/load.py:764: FutureWarning: The repository for glue contains custom code which must be executed to correctly load the metric. You can inspect the repository content at https://raw.githubusercontent.com/huggingface/datasets/2.21.0/metrics/glue/glue.py
+You can avoid this message in future by passing the argument `trust_remote_code=True`.
+Passing `trust_remote_code=True` will be mandatory to load this metric from the next major release of `datasets`.
+  warnings.warn(
+{'input_ids': [0, 3592, 89, 2], 'attention_mask': [1, 1, 1, 1]}
+
+Downloading builder script:   0%|          | 0.00/1.84k [00:00<?, ?B/s]
+Downloading builder script: 5.76kB [00:00, 21.2MB/s]                   
+{'accuracy': 0.5, 'f1': 0.6666666666666666}
+
+Downloading readme:   0%|          | 0.00/35.3k [00:00<?, ?B/s]
+Downloading readme: 100%|██████████| 35.3k/35.3k [00:00<00:00, 388kB/s]
+
+Downloading data:   0%|          | 0.00/649k [00:00<?, ?B/s]
+Downloading data: 100%|██████████| 649k/649k [00:00<00:00, 1.24MB/s]
+Downloading data: 100%|██████████| 649k/649k [00:00<00:00, 1.24MB/s]
+
+Downloading data:   0%|          | 0.00/75.7k [00:00<?, ?B/s]
+Downloading data: 100%|██████████| 75.7k/75.7k [00:00<00:00, 235kB/s]
+Downloading data: 100%|██████████| 75.7k/75.7k [00:00<00:00, 235kB/s]
+
+Downloading data:   0%|          | 0.00/308k [00:00<?, ?B/s]
+Downloading data: 100%|██████████| 308k/308k [00:00<00:00, 933kB/s]
+Downloading data: 100%|██████████| 308k/308k [00:00<00:00, 932kB/s]
+
+Generating train split:   0%|          | 0/3668 [00:00<?, ? examples/s]
+Generating train split: 100%|██████████| 3668/3668 [00:00<00:00, 610407.36 examples/s]
+
+Generating validation split:   0%|          | 0/408 [00:00<?, ? examples/s]
+Generating validation split: 100%|██████████| 408/408 [00:00<00:00, 309061.95 examples/s]
+
+Generating test split:   0%|          | 0/1725 [00:00<?, ? examples/s]
+Generating test split: 100%|██████████| 1725/1725 [00:00<00:00, 739490.43 examples/s]
+Traceback (most recent call last):
+  File "<string>", line 9, in <module>
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1392, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+           ^^^^^
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/torch/cuda/__init__.py", line 609, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled
+DatasetDict({
+    train: Dataset({
+        features: ['sentence1', 'sentence2', 'label', 'idx'],
+        num_rows: 3668
+    })
+    validation: Dataset({
+        features: ['sentence1', 'sentence2', 'label', 'idx'],
+        num_rows: 408
+    })
+    test: Dataset({
+        features: ['sentence1', 'sentence2', 'label', 'idx'],
+        num_rows: 1725
+    })
+})
+

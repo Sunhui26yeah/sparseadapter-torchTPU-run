@@ -1,0 +1,5 @@
+==== occurrence 1 at 2026-12-28T05:23:01Z (local)
+Traceback (most recent call last):
+  File "trace_local/bin/resolve.py", line 9, in <module>
+NameError: name 'n' is not defined. Did you mean: 'np'?
+
