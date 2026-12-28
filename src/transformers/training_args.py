@@ -826,7 +826,11 @@ class TrainingArguments:
             # device = torch.device("cuda:4" if torch.cuda.is_available() else "cpu")
             if torch.cuda.is_available():
                 device = torch.device("cuda:" + str(self.device_ids[0]))
-            elif hasattr(torch, "tpu") and torch.tpu.is_available():
+            elif (
+                hasattr(torch, "accelerator")
+                and torch.accelerator.is_available()
+                and torch.accelerator.current_accelerator().type == "tpu"
+            ):
                 # TorchTPU backend (torch_tpu)
                 device = torch.device("tpu", device_ids[0])
             else:
