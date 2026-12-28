@@ -11,6 +11,6 @@
  "consistency": {},
  "consistent": "not applicable",
  "error_first_line": "layer_norm under float16 autocast fails to compile (failed to inline functions in MLIR module)",
- "fixes_issue": "#22",
+ "fixes_issue": 22,
  "opened_issue": 25
 }

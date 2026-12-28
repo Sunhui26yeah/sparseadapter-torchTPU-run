@@ -1,0 +1,377 @@
+===== 2026-12-28T050719Z gpu exit=255
+$ 'hostname; nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv; df -h / ; free -g | head -2; which conda uv python3 python3.8; python3 --version; ls ~; ls /opt/conda/envs 2>/dev/null'
+External IP address was not found; defaulting to using IAP tunneling.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+ERROR: [0] Error during local connection to [stdin]: Error while connecting [4003: 'failed to connect to backend']. (Failed to connect to port 22)
+Traceback (most recent call last):
+  File "~/Documents/huiExperiment/ComparativeComprehensionLLM/googlecloud/google-cloud-sdk/lib/googlecloudsdk/command_lib/compute/iap_tunnel.py", line 805, in RunReceiveLocalData
+    websocket_conn = self._InitiateConnection(
+        conn,
+    ...<4 lines>...
+        conn_id=conn_id,
+    )
+  File "~/Documents/huiExperiment/ComparativeComprehensionLLM/googlecloud/google-cloud-sdk/lib/googlecloudsdk/command_lib/compute/iap_tunnel.py", line 771, in _InitiateConnection
+    new_websocket.InitiateConnection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "~/Documents/huiExperiment/ComparativeComprehensionLLM/googlecloud/google-cloud-sdk/lib/googlecloudsdk/api_lib/compute/iap_tunnel_websocket.py", line 149, in InitiateConnection
+    self._WaitForOpenOrRaiseError()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "~/Documents/huiExperiment/ComparativeComprehensionLLM/googlecloud/google-cloud-sdk/lib/googlecloudsdk/api_lib/compute/iap_tunnel_websocket.py", line 441, in _WaitForOpenOrRaiseError
+    raise ConnectionCreationError(error_msg)
+googlecloudsdk.api_lib.compute.iap_tunnel_websocket.ConnectionCreationError: Error while connecting [4003: 'failed to connect to backend']. (Failed to connect to port 22)
+Connection closed by UNKNOWN port 65535
+
+Recommendation: To check for possible causes of SSH connectivity issues and get
+recommendations, rerun the ssh command with the --troubleshoot option.
+
+gcloud compute ssh issta-g2 --project=huis-project-477518 --zone=us-east4-a --troubleshoot
+
+Or, to investigate an IAP tunneling issue:
+
+gcloud compute ssh issta-g2 --project=huis-project-477518 --zone=us-east4-a --troubleshoot --tunnel-through-iap
+
+ERROR: (gcloud.compute.ssh) [/usr/bin/ssh] exited with return code [255].
+
+===== 2026-12-28T051027Z tpu exit=0
+$ 'hostname; df -h /; free -g | head -2; nproc; python3 --version; which python3.11 python3.12 uv; ls ~; ls /dev/accel* /dev/vfio 2>/dev/null; apt-cache policy python3.12 | head -3; du -sh ~/.cache/* 2>/dev/null'
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 8.236.203.21 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 8.236.203.21 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+t1v-n-5a2514ba-w-0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        97G  8.9G   88G  10% /
+               total        used        free      shared  buff/cache   available
+Mem:              47           0          45           0           0          45
+24
+Python 3.10.12
+/usr/bin/python3.11
+/usr/bin/python3.12
+cola
+probe1.py
+req_common.txt
+runs
+tpu_setup.sh
+venv_cola_tpu
+wandb_history.py
+/dev/vfio:
+0
+devices
+vfio
+python3.12:
+  Installed: 3.12.16-1+jammy1
+  Candidate: 3.12.16-1+jammy1
+2.3M	/home/huisun/.cache/huggingface
+0	/home/huisun/.cache/motd.legal-displayed
+938M	/home/huisun/.cache/pip
+12K	/home/huisun/.cache/wandb
+
+===== 2026-12-28T051210Z gpu exit=0
+$ 'nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv; df -h / ; which conda uv python3.8; python3 --version; ls ~; ls /opt/conda/envs 2>/dev/null; du -sh ~/.cache/* 2>/dev/null'
+name, memory.total [MiB], driver_version
+NVIDIA L4, 23034 MiB, 580.196.07
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       146G   29G  117G  20% /
+Python 3.10.12
+cola
+gpu_setup.sh
+gpu_setup2.sh
+req_common.txt
+runs
+venv_cola
+wandb_history.py
+2.3M	/home/huisun/.cache/huggingface
+0	/home/huisun/.cache/motd.legal-displayed
+11G	/home/huisun/.cache/uv
+20K	/home/huisun/.cache/wandb
+
+===== 2026-12-28T051214Z tpu exit=1
+$ 'set -e; mkdir -p ~/sparseadapter; cd ~/sparseadapter; python3.12 -m venv venv; . venv/bin/activate; pip install -q -U pip; pip install torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -4; python -c "\nimport torch, torch_tpu\nprint(torch.__version__)\nx=torch.ones(3,3,device=\\"tpu\\"); print((x@x).cpu(), x.device)\nprint(torch.accelerator.current_accelerator())\n"; pip list 2>/dev/null | grep -iE "torch|numpy|jax|tpu"'
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+Using cached psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Installing collected packages: mpmath, typing-extensions, tensorboard-data-server, sympy, setuptools, pyzmq, psutil, protobuf, pillow, packaging, numpy, networkx, markupsafe, markdown, libtpu, immutabledict, fsspec, frozendict, filelock, absl-py, werkzeug, portpicker, jinja2, grpcio, torch, tensorboard, torch_tpu
+
+Successfully installed absl-py-2.5.1 filelock-4.7.0 frozendict-2.5.1 fsspec-2026.9.0 grpcio-1.86.1 immutabledict-4.3.1 jinja2-3.1.6 libtpu-0.0.55 markdown-3.11.5 markupsafe-3.0.4 mpmath-1.3.0 networkx-3.7 numpy-2.5.5 packaging-26.4 pillow-13.0.0 portpicker-1.6.0 protobuf-7.37.1 psutil-7.2.2 pyzmq-27.3.0 setuptools-84.2.1 sympy-1.14.0 tensorboard-2.22.0 tensorboard-data-server-0.7.2 torch-2.16.0+cpu torch_tpu-0.3.0 typing-extensions-4.16.0 werkzeug-3.1.9
+Traceback (most recent call last):
+  File "/home/huisun/sparseadapter/venv/lib/python3.12/site-packages/torch/__init__.py", line 3561, in _import_device_backends
+    entrypoint = backend_extension.load()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 205, in load
+    module = import_module(match.group('module'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1310, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/huisun/sparseadapter/venv/lib/python3.12/site-packages/torch_tpu/__init__.py", line 35, in <module>
+    from torch_tpu import _loader as _  # pylint: disable=g-import-not-at-top  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/venv/lib/python3.12/site-packages/torch_tpu/_loader.py", line 45, in <module>
+    from torch_tpu._internal import env
+  File "/home/huisun/sparseadapter/venv/lib/python3.12/site-packages/torch_tpu/_versioned_so_loader.py", line 213, in create_module
+    return self._real_loader.create_module(spec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: /home/huisun/sparseadapter/venv/lib/python3.12/site-packages/torch_tpu/_internal/../csrc/common/glue_2_15_0/libpywrap_2_15_0_common.so: undefined symbol: _ZNK4c10d4Work16getCompletionKeyEv
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "/home/huisun/sparseadapter/venv/lib/python3.12/site-packages/torch/__init__.py", line 3608, in <module>
+    _import_device_backends()
+  File "/home/huisun/sparseadapter/venv/lib/python3.12/site-packages/torch/__init__.py", line 3565, in _import_device_backends
+    raise RuntimeError(
+RuntimeError: Failed to load the backend extension: torch_tpu. You can disable extension auto-loading with TORCH_DEVICE_BACKEND_AUTOLOAD=0.
+
+===== 2026-12-28T051341Z tpu exit=0
+$ 'cd ~/sparseadapter; . venv/bin/activate; pip freeze > freeze_attempt0.txt; ls venv/lib/python3.12/site-packages/torch_tpu/csrc/common/ venv/lib/python3.12/site-packages/torch_tpu/_internal/../csrc/common 2>/dev/null | sort -u; pip show torch_tpu | grep -i requires; pip install "torch==2.15.*" torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -2; python -c "\nimport torch\nprint(torch.__version__)\nx=torch.ones(3,3,device=\\"tpu\\"); print((x@x).cpu(), x.device)\nprint(torch.accelerator.current_accelerator())\n"'
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+
+glue_2_11_0
+glue_2_12_0
+glue_2_13_0
+glue_2_14_0
+glue_2_15_0
+libxla_base.so
+venv/lib/python3.12/site-packages/torch_tpu/_internal/../csrc/common:
+venv/lib/python3.12/site-packages/torch_tpu/csrc/common/:
+Requires: absl-py, frozendict, immutabledict, libtpu, numpy, portpicker, pyzmq, tensorboard, torch
+      Successfully uninstalled torch-2.16.0+cpu
+Successfully installed torch-2.15.0+cpu
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798434845.397460    2869 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/huisun/sparseadapter/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798434846.806251    2869 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798434846.807785    2869 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+I0000 00:00:1798434846.814565    2869 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798434847.233952    2869 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+I0000 00:00:1798434847.245915    3049 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1798434847.245929    3049 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+2.15.0+cpu
+tensor([[3., 3., 3.],
+        [3., 3., 3.],
+        [3., 3., 3.]]) tpu:0
+tpu
+I0000 00:00:1798434848.494013    2869 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798434848.494032    2869 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=2
+num_cache_hits=0 {0.0%}
+num_compilations=2
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+
+===== 2026-12-28T051409Z gpu exit=0
+$ 'set -e; mkdir -p ~/sparseadapter; cd ~/sparseadapter; export PATH=$HOME/.local/bin:$PATH; which uv || (curl -LsSf https://astral.sh/uv/install.sh | sh 2>&1 | tail -1); uv venv -q --python 3.8 venv; . venv/bin/activate; uv pip install torch==1.13.1 tokenizers==0.10.1 nltk==3.5 "datasets==2.14.7" "huggingface_hub<0.24" "numpy<1.24" scipy scikit-learn sacremoses 2>&1 | tail -60; python -c "\nimport torch; print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(0)); x=torch.ones(3,3).cuda(); print(x@x)"; [ -d repo ] || git clone -q https://github.com/Sunhui26yeah/sparseadapter-torchTPU-run.git repo; cd repo; git log --oneline | head -2'
+/home/huisun/.local/bin/uv
+      Built nltk==3.5
+ Downloaded pandas
+ Downloaded numpy
+ Downloaded nvidia-cuda-nvrtc-cu11
+ Downloaded scipy
+ Downloaded pyarrow
+ Downloaded nvidia-cublas-cu11
+ Downloaded nvidia-cudnn-cu11
+ Downloaded torch
+Prepared 45 packages in 16.53s
+Installed 49 packages in 2.29s
+ + aiohappyeyeballs==2.4.4
+ + aiohttp==3.10.11
+ + aiosignal==1.3.1
+ + async-timeout==5.0.1
+ + attrs==25.3.0
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + click==8.1.8
+ + datasets==2.14.7
+ + dill==0.3.7
+ + filelock==3.16.1
+ + frozenlist==1.5.0
+ + fsspec==2023.10.0
+ + huggingface-hub==0.23.5
+ + idna==3.15
+ + joblib==1.4.2
+ + multidict==6.1.0
+ + multiprocess==0.70.15
+ + nltk==3.5
+ + numpy==1.23.5
+ + nvidia-cublas-cu11==11.10.3.66
+ + nvidia-cuda-nvrtc-cu11==11.7.99
+ + nvidia-cuda-runtime-cu11==11.7.99
+ + nvidia-cudnn-cu11==8.5.0.96
+ + packaging==26.2
+ + pandas==2.0.3
+ + propcache==0.2.0
+ + pyarrow==17.0.0
+ + pyarrow-hotfix==0.7
+ + python-dateutil==3.0.0
+ + pytz==2026.6
+ + pyyaml==6.0.3
+ + regex==2024.11.6
+ + requests==2.32.4
+ + sacremoses==0.1.1
+ + scikit-learn==1.3.2
+ + scipy==1.10.1
+ + setuptools==75.3.4
+ + six==1.17.0
+ + threadpoolctl==3.5.0
+ + tokenizers==0.10.1
+ + torch==1.13.1
+ + tqdm==4.70.1
+ + typing-extensions==4.13.2
+ + tzdata==2026.6
+ + urllib3==2.2.3
+ + wheel==0.45.1
+ + xxhash==3.8.2
+ + yarl==1.15.2
+1.13.1+cu117 11.7 NVIDIA L4
+tensor([[3., 3., 3.],
+        [3., 3., 3.],
+        [3., 3., 3.]], device='cuda:0')
+c73b2b9 Add: SELECTION.md with the chosen experiment and consistency criteria
+c3fd0fc 1. Original code: https://github.com/Shwai-He/SparseAdapter @ 3eadd48826934afe8dd2511184234bfb639b384a
+
+===== 2026-12-28T051752Z tpu exit=0
+$ 'set -e; cd ~/sparseadapter; python3.11 -m venv venv311; . venv311/bin/activate; pip install -q -U pip; pip install "torch==2.15.*" torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -1; pip install "tokenizers>=0.10.1,<0.14" nltk "datasets==2.14.7" "huggingface_hub<0.24" "numpy<2" "pyarrow<18" scipy scikit-learn sacremoses 2>&1 | tail -3; python -c "\nimport torch,tokenizers,datasets,numpy\nprint(torch.__version__,tokenizers.__version__,datasets.__version__,numpy.__version__)\nx=torch.ones(3,3,device=\\"tpu\\"); print((x@x).cpu())" 2>&1 | grep -v "^I0000"; [ -d repo ] || git clone -q https://github.com/Sunhui26yeah/sparseadapter-torchTPU-run.git repo'
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+Successfully installed absl-py-2.5.1 filelock-4.7.0 frozendict-2.5.1 fsspec-2026.9.0 grpcio-1.86.1 immutabledict-4.3.1 jinja2-3.1.6 libtpu-0.0.55 markdown-3.11.5 markupsafe-3.0.4 mpmath-1.3.0 networkx-3.6.1 numpy-2.4.6 packaging-26.4 pillow-13.0.0 portpicker-1.6.0 protobuf-7.37.1 psutil-7.2.2 pyzmq-27.3.0 sympy-1.14.0 tensorboard-2.22.0 tensorboard-data-server-0.7.2 torch-2.15.0+cpu torch_tpu-0.3.0 typing-extensions-4.16.0 werkzeug-3.1.9
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+torch-tpu 0.3.0 requires numpy>=2, but you have numpy 1.26.4 which is incompatible.
+Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 datasets-2.14.7 defusedxml-0.7.1 dill-0.3.7 frozenlist-1.8.0 fsspec-2023.10.0 huggingface_hub-0.23.5 idna-3.22 joblib-1.6.0 multidict-7.3.0 multiprocess-0.70.15 narwhals-2.31.0 nltk-3.10.4 numpy-1.26.4 pandas-3.0.6 propcache-0.5.4 pyarrow-17.0.0 pyarrow-hotfix-0.7 python-dateutil-4.0.0 pyyaml-6.0.5 regex-2026.12.31 requests-2.34.2 sacremoses-0.2.0 scikit-learn-1.9.1 scipy-1.17.1 threadpoolctl-3.8.0 tokenizers-0.13.3 tqdm-4.70.2 tzdata-2026.6 urllib3-2.8.1 xxhash-4.1.0 yarl-1.25.1
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+num_cache_hits=0 {0.0%}
+num_compilations=2
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+2.15.0+cpu 0.13.3 2.14.7 1.26.4
+tensor([[3., 3., 3.],
+        [3., 3., 3.],
+        [3., 3., 3.]])
+
+===== 2026-12-28T051954Z tpu exit=0
+$ 'cd ~/sparseadapter; . venv311/bin/activate; pip install "numpy>=2" "datasets==2.19.2" "huggingface_hub<0.24" "pyarrow<18" 2>&1 | tail -3; pip check; python -c "\nimport numpy,datasets,torch; print(numpy.__version__,datasets.__version__)" 2>&1 | grep -v "^I0000"'
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+      Successfully uninstalled datasets-2.14.7
+
+Successfully installed datasets-2.19.2 numpy-2.4.6
+No broken requirements found.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+2.4.6 2.19.2
+
+===== 2026-12-28T052102Z local exit=0
+$ '~/Documents/huiExperiment/ComparativeComprehensionLLM/googlecloud/google-cloud-sdk/bin/gcloud compute tpus tpu-vm scp ~/claude-clean/ISSTA2027/Replication/migrations_runonly/sparseadapter/trace_local/bin/probe_ops.py issta-v5e1:sparseadapter/ --zone=us-south1-a --project=huis-project-477518 --quiet'
+SSH key found in project metadata; not updating instance.
+Using scp batch size of 1.Attempting to SCP into 1 nodes with a total of 1 workers.
+SCP: Attempting to connect to worker 0...
+
+===== 2026-12-28T052203Z tpu exit=0
+$ 'cd ~/sparseadapter; . venv311/bin/activate; pip install "datasets==2.21.0" "huggingface_hub<0.24" 2>&1 | tail -1; pip check; export HF_DATASETS_TRUST_REMOTE_CODE=1; PYTHONPATH=repo/src:repo python -c "\nimport transformers.trainer_sparse, transformers.pruning.prune\nfrom transformers import AutoTokenizer\nfrom datasets import load_dataset, load_metric\nt=AutoTokenizer.from_pretrained(\\"roberta-base\\"); print(t(\\"hi there\\"))\nm=load_metric(\\"glue\\",\\"mrpc\\"); print(m.compute(predictions=[1,0],references=[1,1]))\nd=load_dataset(\\"glue\\",\\"mrpc\\"); print(d)\nimport torch\ntorch.nn.Linear(2,2).to(torch.device(\\"cuda:{}\\".format(0)))\n" 2>&1 | grep -v "^I0000" | tail -45'
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+Successfully installed datasets-2.21.0
+No broken requirements found.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+<string>:6: FutureWarning: load_metric is deprecated and will be removed in the next major version of datasets. Use 'evaluate.load' instead, from the new library 🤗 Evaluate: https://huggingface.co/docs/evaluate
+/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/datasets/load.py:764: FutureWarning: The repository for glue contains custom code which must be executed to correctly load the metric. You can inspect the repository content at https://raw.githubusercontent.com/huggingface/datasets/2.21.0/metrics/glue/glue.py
+You can avoid this message in future by passing the argument `trust_remote_code=True`.
+Passing `trust_remote_code=True` will be mandatory to load this metric from the next major release of `datasets`.
+  warnings.warn(
+{'input_ids': [0, 3592, 89, 2], 'attention_mask': [1, 1, 1, 1]}
+
+Downloading builder script:   0%|          | 0.00/1.84k [00:00<?, ?B/s]
+Downloading builder script: 5.76kB [00:00, 21.2MB/s]                   
+{'accuracy': 0.5, 'f1': 0.6666666666666666}
+
+Downloading readme:   0%|          | 0.00/35.3k [00:00<?, ?B/s]
+Downloading readme: 100%|██████████| 35.3k/35.3k [00:00<00:00, 388kB/s]
+
+Downloading data:   0%|          | 0.00/649k [00:00<?, ?B/s]
+Downloading data: 100%|██████████| 649k/649k [00:00<00:00, 1.24MB/s]
+Downloading data: 100%|██████████| 649k/649k [00:00<00:00, 1.24MB/s]
+
+Downloading data:   0%|          | 0.00/75.7k [00:00<?, ?B/s]
+Downloading data: 100%|██████████| 75.7k/75.7k [00:00<00:00, 235kB/s]
+Downloading data: 100%|██████████| 75.7k/75.7k [00:00<00:00, 235kB/s]
+
+Downloading data:   0%|          | 0.00/308k [00:00<?, ?B/s]
+Downloading data: 100%|██████████| 308k/308k [00:00<00:00, 933kB/s]
+Downloading data: 100%|██████████| 308k/308k [00:00<00:00, 932kB/s]
+
+Generating train split:   0%|          | 0/3668 [00:00<?, ? examples/s]
+Generating train split: 100%|██████████| 3668/3668 [00:00<00:00, 610407.36 examples/s]
+
+Generating validation split:   0%|          | 0/408 [00:00<?, ? examples/s]
+Generating validation split: 100%|██████████| 408/408 [00:00<00:00, 309061.95 examples/s]
+
+Generating test split:   0%|          | 0/1725 [00:00<?, ? examples/s]
+Generating test split: 100%|██████████| 1725/1725 [00:00<00:00, 739490.43 examples/s]
+Traceback (most recent call last):
+  File "<string>", line 9, in <module>
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1392, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+           ^^^^^
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/torch/cuda/__init__.py", line 609, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled
+DatasetDict({
+    train: Dataset({
+        features: ['sentence1', 'sentence2', 'label', 'idx'],
+        num_rows: 3668
+    })
+    validation: Dataset({
+        features: ['sentence1', 'sentence2', 'label', 'idx'],
+        num_rows: 408
+    })
+    test: Dataset({
+        features: ['sentence1', 'sentence2', 'label', 'idx'],
+        num_rows: 1725
+    })
+})
+

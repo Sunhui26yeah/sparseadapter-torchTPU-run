@@ -54,6 +54,6 @@
  },
  "consistent": false,
  "error_first_line": "mask agreement with the GPU 0.9415 < 0.95 (reduced matmul precision)",
- "fixes_issue": "#25",
+ "fixes_issue": 25,
  "opened_issue": 33
 }

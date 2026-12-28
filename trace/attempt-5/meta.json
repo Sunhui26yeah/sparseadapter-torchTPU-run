@@ -54,6 +54,6 @@
  },
  "consistent": true,
  "error_first_line": null,
- "fixes_issue": "#33",
+ "fixes_issue": 33,
  "opened_issue": null
 }

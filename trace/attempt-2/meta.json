@@ -11,6 +11,6 @@
  "consistency": {},
  "consistent": "not applicable",
  "error_first_line": "RuntimeError: is_available is internal to TorchTPU",
- "fixes_issue": "#11",
+ "fixes_issue": 11,
  "opened_issue": 22
 }

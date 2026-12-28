@@ -1,0 +1,183 @@
+# Final main against commit 1 (c3fd0fc, original code), project code only
+# (added records: SELECTION.md, MIGRATION_LOG.md, REPORT.md, attempts.jsonl, curves.pdf, trace/ are not shown)
+# 3 files changed, 85 insertions(+), 8 deletions(-)
+# original files modified: 3; new code files: 0
+# 54	5	src/transformers/pruning/pruners.py
+# 18	2	src/transformers/trainer_sparse.py
+# 13	1	src/transformers/training_args.py
+
+diff --git a/src/transformers/pruning/pruners.py b/src/transformers/pruning/pruners.py
+index ea304ed..091f94d 100644
+--- a/src/transformers/pruning/pruners.py
++++ b/src/transformers/pruning/pruners.py
+@@ -1,14 +1,63 @@
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as F
++import contextlib
+ import copy
+ import types
+ from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Tuple, Union
+-from torch.cuda.amp import autocast
++from torch import autocast
++from torch.overrides import TorchFunctionMode
+ from petl.petl_factory import Adapter_Layer
+ import numpy as np
+ import math
+ 
++class _CudaAutocastSemantics(TorchFunctionMode):
++    """Reproduces the arithmetic of CUDA float16 autocast on the TPU.
++
++    - layer_norm and softmax run in float32 (CUDA autocast policy).
++    - matmul and linear take float16 inputs, gelu and tanh keep their input dtype; float16 results are computed in
++      float32 and rounded once, as CUDA kernels do. The TPU would compute them in float16 throughout.
++    """
++
++    TO_FLOAT32 = (F.layer_norm, torch.layer_norm, F.softmax, torch.softmax, torch.Tensor.softmax)
++    TO_FLOAT16 = (torch.matmul, torch.Tensor.matmul, torch.Tensor.__matmul__, F.linear)
++    KEEP_DTYPE = (F.gelu, torch.tanh, torch.Tensor.tanh)
++
++    def __torch_function__(self, func, types, args=(), kwargs=None):
++        kwargs = kwargs or {}
++
++        def cast(dtype_from, dtype_to):
++            f = lambda a: a.to(dtype_to) if isinstance(a, torch.Tensor) and a.dtype == dtype_from else a
++            return [f(a) for a in args], {k: f(v) for k, v in kwargs.items()}
++
++        if func in self.TO_FLOAT32:
++            args, kwargs = cast(torch.float16, torch.float32)
++        elif func in self.TO_FLOAT16 or (func in self.KEEP_DTYPE and args[0].dtype == torch.float16):
++            args, kwargs = cast(torch.float32, torch.float16)
++            args, kwargs = cast(torch.float16, torch.float32)
++            with autocast("tpu", enabled=False):
++                return func(*args, **kwargs).to(torch.float16)
++        return func(*args, **kwargs)
++
++
++@contextlib.contextmanager
++def _fp16_autocast(device_type):
++    """float16 autocast with the op policy and rounding of CUDA."""
++    with autocast(device_type, dtype=torch.float16):
++        if device_type == "tpu":
++            with _CudaAutocastSemantics():
++                yield
++        else:
++            yield
++
++
++def _kth_smallest(x, k):
++    """Value of the k-th smallest element; computed on the CPU on the TPU backend, which has no kthvalue kernel."""
++    if x.device.type == "tpu":
++        return torch.kthvalue(x.cpu(), k)[0].to(x.device)
++    return torch.kthvalue(x, k)[0]
++
++
+ class Pruner:
+     def __init__(self, masked_parameters):
+         self.masked_parameters = list(masked_parameters)
+@@ -33,7 +82,7 @@ class Pruner:
+         global_scores = torch.cat([torch.flatten(v) for v in self.scores.values()])
+         k = math.ceil((1.0 - sparsity) * global_scores.numel())
+         if not k < 1:
+-            threshold, _ = torch.kthvalue(global_scores, k)
++            threshold = _kth_smallest(global_scores, k)
+             for mask, param in self.masked_parameters:
+                 score = self.scores[id(param)]
+                 zero = torch.tensor([0.]).to(mask.device)
+@@ -48,7 +97,7 @@ class Pruner:
+             score = self.scores[id(param)]
+             k = int((1.0 - sparsity) * score.numel())
+             if not k < 1:
+-                threshold, _ = torch.kthvalue(torch.flatten(score), k)
++                threshold = _kth_smallest(torch.flatten(score), k)
+                 zero = torch.tensor([0.]).to(mask.device)
+                 one = torch.tensor([1.]).to(mask.device)
+                 mask.copy_(torch.where(score <= threshold, zero, one))
+@@ -144,7 +193,7 @@ class SNIP(Pruner):
+         # compute gradient
+         for batch_idx, inputs in enumerate(dataloader):
+             inputs = self._prepare_inputs(inputs)
+-            with autocast():
++            with _fp16_autocast(self.device.type):
+                 loss = compute_loss(model, inputs)
+                 loss = loss.mean()
+             loss.backward()
+@@ -233,7 +282,7 @@ class SynFlow(Pruner):
+         input_ids = nextiter['input_ids']
+         latent_dim = model.module.base_model.n_embd # roberta model
+         outputs = 0
+-        with autocast():
++        with _fp16_autocast(self.device.type):
+             for name, module in model.module.named_modules():
+                 if isinstance(module, Adapter_Layer):
+                     inputs = torch.ones([1] + list(input_ids[0, :].shape) + [latent_dim]).to(device)
+diff --git a/src/transformers/trainer_sparse.py b/src/transformers/trainer_sparse.py
+index a884dfe..0a0b172 100644
+--- a/src/transformers/trainer_sparse.py
++++ b/src/transformers/trainer_sparse.py
+@@ -186,6 +186,19 @@ logger = logging.get_logger(__name__)
+ import transformers.pruning.pruners as pruners
+ from transformers.pruning.prune import prune_loop
+ from transformers.pruning.generator import *
++
++
++class SingleDeviceWrapper(nn.Module):
++    """Stands in for nn.DataParallel on one non-CUDA device: exposes the model as `.module`, which the pruning code uses."""
++
++    def __init__(self, module):
++        super().__init__()
++        self.module = module
++
++    def forward(self, *args, **kwargs):
++        return self.module(*args, **kwargs)
++
++
+ class Trainer_Sparse:
+     """
+     Trainer is a simple but feature-complete training and eval loop for PyTorch, optimized for 🤗 Transformers.
+@@ -368,7 +381,7 @@ class Trainer_Sparse:
+         self.eval_dataset = eval_dataset
+         self.tokenizer = tokenizer
+         self.device_ids = [int(did) for did in self.args.device_ids.split(' ')]
+-        self.device = torch.device("cuda:{}".format(self.device_ids[0]))
++        self.device = args.device
+         if self.place_model_on_device:
+             model = model.to(self.device)
+ 
+@@ -1007,7 +1020,10 @@ class Trainer_Sparse:
+         device_ids = [int(did) for did in self.args.device_ids.split(' ')]
+         # if self.args.n_gpu > 1 and self.args.local_rank == -1:
+         if self.args.local_rank == -1:
+-            model = nn.DataParallel(model, device_ids=device_ids)
++            if self.device.type == "cuda":
++                model = nn.DataParallel(model, device_ids=device_ids)
++            else:
++                model = SingleDeviceWrapper(model)
+ 
+         # self.args.local_rank = len(self.device_ids)
+         # Note: in torch.distributed mode, there's no point in wrapping the model
+diff --git a/src/transformers/training_args.py b/src/transformers/training_args.py
+index c0faf83..d0b5ea5 100644
+--- a/src/transformers/training_args.py
++++ b/src/transformers/training_args.py
+@@ -824,7 +824,19 @@ class TrainingArguments:
+             # GPUs available in the environment, so `CUDA_VISIBLE_DEVICES=1,2` with `cuda:0`
+             # will use the first GPU in that env, i.e. GPU#1
+             # device = torch.device("cuda:4" if torch.cuda.is_available() else "cpu")
+-            device = torch.device("cuda:" + str(self.device_ids[0]) if torch.cuda.is_available() else "cpu")
++            if torch.cuda.is_available():
++                device = torch.device("cuda:" + str(self.device_ids[0]))
++            elif (
++                hasattr(torch, "accelerator")
++                and torch.accelerator.is_available()
++                and torch.accelerator.current_accelerator().type == "tpu"
++            ):
++                # TorchTPU backend (torch_tpu)
++                device = torch.device("tpu", device_ids[0])
++                # TorchTPU defaults to "medium" (bfloat16 inputs in float32 matmuls); CUDA defaults to "highest".
++                torch.set_float32_matmul_precision("highest")
++            else:
++                device = torch.device("cpu")
+ 
+             # Sometimes the line in the postinit has not been run before we end up here, so just checking we're not at
+             # the default value.

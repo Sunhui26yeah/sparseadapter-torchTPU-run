@@ -1,1 +1,16 @@
-{"attempt":0,"type":"setup","sha":"c73b2b9","branch":"main","pr":null,"start_utc":"2026-12-28T05:12:14Z","end_utc":null,"exit_code":1,"wall_time_s":null,"consistency":{},"consistent":"not applicable","error_first_line":"ImportError: undefined symbol: _ZNK4c10d4Work16getCompletionKeyEv","fixes_issue":null,"opened_issue":6}
+{
+ "attempt": 0,
+ "type": "setup",
+ "sha": "c73b2b9",
+ "branch": "main",
+ "pr": null,
+ "start_utc": "2026-12-28T05:12:14Z",
+ "end_utc": "2026-12-28T05:13:06Z",
+ "exit_code": 1,
+ "wall_time_s": 53,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "ImportError: undefined symbol: _ZNK4c10d4Work16getCompletionKeyEv",
+ "fixes_issue": null,
+ "opened_issue": 6
+}
