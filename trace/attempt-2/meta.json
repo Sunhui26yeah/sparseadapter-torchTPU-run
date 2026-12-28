@@ -1,0 +1,16 @@
+{
+ "attempt": 2,
+ "type": "smoke",
+ "sha": "801dd135639be64097c473a39e17d12a5e1cd7fe",
+ "branch": "attempt-2",
+ "pr": 19,
+ "start_utc": "2026-12-28T05:23:51Z",
+ "end_utc": "2026-12-28T05:23:58Z",
+ "exit_code": 1,
+ "wall_time_s": 7,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "RuntimeError: is_available is internal to TorchTPU",
+ "fixes_issue": "#11",
+ "opened_issue": 22
+}

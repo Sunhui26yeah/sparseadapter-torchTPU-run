@@ -1,0 +1,41 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798435434.318903    4907 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/libtpu/libtpu.so
+I0000 00:00:1798435435.497344    4907 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798435435.498794    4907 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/huisun/sparseadapter/repo/examples/pytorch/text-classification/./run_glue_sparse.py", line 635, in <module>
+    main()
+  File "/home/huisun/sparseadapter/repo/examples/pytorch/text-classification/./run_glue_sparse.py", line 220, in main
+    model_args, data_args, training_args, tune_args, prune_args = parser.parse_args_into_dataclasses()
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/repo/src/transformers/hf_argparser.py", line 191, in parse_args_into_dataclasses
+    obj = dtype(**inputs)
+          ^^^^^^^^^^^^^^^
+  File "<string>", line 78, in __init__
+  File "/home/huisun/sparseadapter/repo/src/transformers/training_args.py", line 673, in __post_init__
+    if is_torch_available() and self.device.type != "cuda" and (self.fp16 or self.fp16_full_eval):
+                                ^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/repo/src/transformers/file_utils.py", line 1639, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/repo/src/transformers/training_args.py", line 857, in device
+    return self._setup_devices
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/repo/src/transformers/file_utils.py", line 1629, in __get__
+    cached = self.fget(obj)
+             ^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/repo/src/transformers/file_utils.py", line 1639, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/repo/src/transformers/training_args.py", line 829, in _setup_devices
+    elif hasattr(torch, "tpu") and torch.tpu.is_available():
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/torch_tpu/_internal/utils/annotations.py", line 277, in wrapper
+    raise RuntimeError(f"{msg} {reason}" if reason else msg)
+RuntimeError: is_available is internal to TorchTPU and can only be called by the PyTorch framework (torch and torch_tpu). Use torch.accelerator.is_available instead.
