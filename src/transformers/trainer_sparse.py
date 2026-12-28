@@ -186,6 +186,19 @@ logger = logging.get_logger(__name__)
 import transformers.pruning.pruners as pruners
 from transformers.pruning.prune import prune_loop
 from transformers.pruning.generator import *
+
+
+class SingleDeviceWrapper(nn.Module):
+    """Stands in for nn.DataParallel on one non-CUDA device: exposes the model as `.module`, which the pruning code uses."""
+
+    def __init__(self, module):
+        super().__init__()
+        self.module = module
+
+    def forward(self, *args, **kwargs):
+        return self.module(*args, **kwargs)
+
+
 class Trainer_Sparse:
     """
     Trainer is a simple but feature-complete training and eval loop for PyTorch, optimized for 🤗 Transformers.
@@ -1007,7 +1020,10 @@ class Trainer_Sparse:
         device_ids = [int(did) for did in self.args.device_ids.split(' ')]
         # if self.args.n_gpu > 1 and self.args.local_rank == -1:
         if self.args.local_rank == -1:
-            model = nn.DataParallel(model, device_ids=device_ids)
+            if self.device.type == "cuda":
+                model = nn.DataParallel(model, device_ids=device_ids)
+            else:
+                model = SingleDeviceWrapper(model)
 
         # self.args.local_rank = len(self.device_ids)
         # Note: in torch.distributed mode, there's no point in wrapping the model
