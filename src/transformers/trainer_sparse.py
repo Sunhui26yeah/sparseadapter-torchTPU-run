@@ -368,7 +368,7 @@ class Trainer_Sparse:
         self.eval_dataset = eval_dataset
         self.tokenizer = tokenizer
         self.device_ids = [int(did) for did in self.args.device_ids.split(' ')]
-        self.device = torch.device("cuda:{}".format(self.device_ids[0]))
+        self.device = args.device
         if self.place_model_on_device:
             model = model.to(self.device)
 

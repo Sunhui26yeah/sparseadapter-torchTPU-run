@@ -824,7 +824,13 @@ class TrainingArguments:
             # GPUs available in the environment, so `CUDA_VISIBLE_DEVICES=1,2` with `cuda:0`
             # will use the first GPU in that env, i.e. GPU#1
             # device = torch.device("cuda:4" if torch.cuda.is_available() else "cpu")
-            device = torch.device("cuda:" + str(self.device_ids[0]) if torch.cuda.is_available() else "cpu")
+            if torch.cuda.is_available():
+                device = torch.device("cuda:" + str(self.device_ids[0]))
+            elif hasattr(torch, "tpu") and torch.tpu.is_available():
+                # TorchTPU backend (torch_tpu)
+                device = torch.device("tpu", device_ids[0])
+            else:
+                device = torch.device("cpu")
 
             # Sometimes the line in the postinit has not been run before we end up here, so just checking we're not at
             # the default value.
