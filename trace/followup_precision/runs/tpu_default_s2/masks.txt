@@ -1,0 +1,9 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798500615.443264   13108 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/huisun/sparseadapter/venv311/lib/python3.11/site-packages/libtpu/libtpu.so
+I0000 00:00:1798500616.615689   13108 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798500616.617181   13108 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+masks 48 entries 9437184 kept 0.25 nonfinite tensors []
